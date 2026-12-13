@@ -1,5 +1,451 @@
 [
   {
+    "generated_at": "2026-12-13T21:09:42.462764+00:00",
+    "narrative": "",
+    "repos": [
+      {
+        "owner": "scienceverse",
+        "repo": "metacheck",
+        "url": "https://github.com/scienceverse/metacheck",
+        "summary": "Summary unavailable.",
+        "commits_since_last": 30,
+        "pushed_at": "2026-12-13T20:13:07Z",
+        "recent_commits": [
+          {
+            "sha": "2238e0a",
+            "message": "A separate R process loads the metacheck of the session that started it",
+            "body": ".run_memory_guarded() (data files of 50 MB or more) and reproducibility_check's\nparallel workers looked for metacheck in R's library list, so a session that\nloaded metacheck from another library (library(metacheck, lib.loc = )) could\nget an older version in the process: in the crate remake, 0.5.2.2 from the\npersonal library, which lacks .data_read_file, so such files were not read.\nNew .metacheck_libpaths() puts the library metacheck was loaded from first.",
+            "author": "Lakens",
+            "date": "2026-12-13",
+            "url": "https://github.com/scienceverse/metacheck/commit/2238e0a4f12133b04d056e70fd6c46004090f514",
+            "type": "other",
+            "branch": "dev"
+          },
+          {
+            "sha": "30c6d84",
+            "message": "crossref_doi() asks for each DOI on its own when the score is wanted",
+            "body": "",
+            "author": "Lakens",
+            "date": "2026-12-13",
+            "url": "https://github.com/scienceverse/metacheck/commit/30c6d844d8442b2ae3ba88975cc4a1c0575a87ae",
+            "type": "other",
+            "branch": "jakub_changes"
+          },
+          {
+            "sha": "20d458a",
+            "message": "crossref_doi() asks for 5 or more DOIs in one request (0.6.0.2, from #835)",
+            "body": "",
+            "author": "Lakens",
+            "date": "2026-12-13",
+            "url": "https://github.com/scienceverse/metacheck/commit/20d458a68cac3014e8f929369c84d07ab7119a66",
+            "type": "other",
+            "branch": "jakub_changes"
+          },
+          {
+            "sha": "54a7033",
+            "message": "Merge pull request #841 from scienceverse/thesanogoeffect/bibr-integration",
+            "body": "Integrate bibr v13 corpus reader, export helpers, and schema-aware improvements",
+            "author": "Jakub Werner",
+            "date": "2026-12-13",
+            "url": "https://github.com/scienceverse/metacheck/commit/54a7033a4e6e860a06d5ea1c9d310aee5473d8f0",
+            "type": "chore",
+            "branch": "dev"
+          },
+          {
+            "sha": "ce0675b",
+            "message": "feat(bibr): add bibr v13 corpus archive reader and reference/JSONL export helpers",
+            "body": "- Add read_bibr_corpus() and list_bibr_corpus() in R/import-bibr-corpus.R\n  supporting all bibr v13.0+ corpus layouts: bibr batch output directories\n  (auto-resolving <out>/tables/ and <out>/shards/), flat and chunk-sharded\n  Zstd Parquet tables with --force newest-shard deduplication and binary\n  figure_image attachment, single-file nested Parquet, and .jsonl / .jsonl.zst\n  shards (using optional arrow/archive or system zstd; arrow added to Suggests).\n- Wire corpus directories and archive files into read() and skip bibr batch\n  run_info.json metadata files without spurious warnings.\n- Add bibr export helpers in R/export-bibr.R: paper_to_bibtex(),\n  paper_to_ris(), paper_to_csl_json(), export_references(), and\n  write_bibr_jsonl() (single file or sharded .jsonl.zst).\n- Document all new exports with roxygen2, register them in pkgdown/_pkgdown.yml,\n  and add unit tests in tests/testthat/test-bibr-corpus-and-export.R.",
+            "author": "Jakub Werner",
+            "date": "2026-12-13",
+            "url": "https://github.com/scienceverse/metacheck/commit/ce0675b3da2b1f59060485d2d4cdcfe9b7ac366c",
+            "type": "feat",
+            "branch": "dev"
+          },
+          {
+            "sha": "c1a1fed",
+            "message": "feat(bibr): add optional bibr serve options, v13 schema helpers, and extraction quality summary",
+            "body": "- Add optional include_region_meta, enrich_references, and ocr_mode\n  arguments to convert_bibr() (omitted when NULL so existing requests are\n  unchanged), cancel timed-out jobs via DELETE /papers/jobs/{id}, and scan\n  HTML/EPUB/NXML inputs in directory mode.\n- Add internal .is_bibr13() helper and .non_ref_text_rows() filter excluding\n  section_type == \"references\" and v13 text$kind == \"reference\" for\n  reg_check and one-sided test detection.\n- Resolve bibr 12.5+/13.0 table-cell URLs via paper$table$text_id in\n  all_urls(..., use_bibr = TRUE), respect multi-row table$header_rows > 1\n  in p-value/table extractors, use ref_table() DOIs in ref_miscitation, and\n  enrich funding_check and license_check from funding_match / info_match.\n- Export extraction_quality(paper) summarizing paper$extraction abstention,\n  incomplete-extraction, and warning signals with unit tests.",
+            "author": "Jakub Werner",
+            "date": "2026-12-13",
+            "url": "https://github.com/scienceverse/metacheck/commit/c1a1fed6137ef9bc5a1267dbd0fc9fc3893124cf",
+            "type": "feat",
+            "branch": "dev"
+          },
+          {
+            "sha": "38db8bc",
+            "message": "Merge dev (files not downloaded) into osd_fixes",
+            "body": "",
+            "author": "Lakens",
+            "date": "2026-12-13",
+            "url": "https://github.com/scienceverse/metacheck/commit/38db8bc3ad26f8d5f9f363b16d8ef83ce74e93ef",
+            "type": "other",
+            "branch": "dev"
+          },
+          {
+            "sha": "5ab2384",
+            "message": "RO-Crate names failed checks; missing-value codes as a bare list; .osd paths safe on Windows and pCloud",
+            "body": "A check that failed was stored as one that found nothing; the crate now names it (metacheck:checksFailed) and the parts note it (failed), so a rewrite from parts can run it again. Missing-value codes given as a bare list are left out of a scale's answer options. An .osd file's path is never a name Windows reserves, and codes that differ only in letter case no longer overwrite each other.",
+            "author": "Lakens",
+            "date": "2026-12-13",
+            "url": "https://github.com/scienceverse/metacheck/commit/5ab238453f469b5190716f41d27ad81e711a2f21",
+            "type": "other",
+            "branch": "dev"
+          },
+          {
+            "sha": "05e9ce4",
+            "message": "RO-Crate lists the repository's files that were not downloaded, and marks files its list does not have; no error when no licence is known",
+            "body": "",
+            "author": "Lakens",
+            "date": "2026-12-13",
+            "url": "https://github.com/scienceverse/metacheck/commit/05e9ce41adbbe35149e93acb45209e1d4519cc26",
+            "type": "fix",
+            "branch": "dev"
+          },
+          {
+            "sha": "9628b73",
+            "message": "Merge dev (0.5.2.40) into rocrate_parts",
+            "body": "",
+            "author": "Lakens",
+            "date": "2026-12-13",
+            "url": "https://github.com/scienceverse/metacheck/commit/9628b733fa5503cfbdcc6d7bbeeb71c27021479c",
+            "type": "other",
+            "branch": "dev"
+          },
+          {
+            "sha": "8f117bb",
+            "message": "RO-Crate written from parts and from a report run's results; new module scale_check; version 0.6.0.1",
+            "body": "repo_file_metadata() keeps the parts a crate is written from (parts = ) and\nwrites it again without the files (checks = FALSE), or from the results of\nchecks that already ran on a paper (results = ), then also naming the\nrepositories whose list of files is incomplete and the files that were not\ndownloaded. codebook_check's scale steps read the authors' scripts in a check\nof a paper and know the deposit's other files (deposit_files); it can leave\nthe scales out of its report (scale_report). New module scale_check reports\nthe scales and what could be a scale but was not recognised. data_check and\ncode_check return the files whose download failed. module_info() drops the\nempty name roxygen2 gives a description after devtools::document().",
+            "author": "Lakens",
+            "date": "2026-12-13",
+            "url": "https://github.com/scienceverse/metacheck/commit/8f117bb86f1093d5ee83bf359498a38a6c66c654",
+            "type": "feat",
+            "branch": "dev"
+          },
+          {
+            "sha": "6ffe224",
+            "message": "Merge pull request #840 from scienceverse/thesanogoeffect/schema-v13",
+            "body": "Add backwards-compatible bibr schema v13.0 read/write support",
+            "author": "Jakub Werner",
+            "date": "2026-12-13",
+            "url": "https://github.com/scienceverse/metacheck/commit/6ffe224388305e227d85707fe20c0e3d04d9c285",
+            "type": "chore",
+            "branch": "dev"
+          },
+          {
+            "sha": "10bea4c",
+            "message": "feat(schema): add backwards-compatible bibr v13.0 read/write support (0.5.2.40)",
+            "body": "",
+            "author": "Jakub Werner",
+            "date": "2026-12-13",
+            "url": "https://github.com/scienceverse/metacheck/commit/10bea4ceda5121f48a98d2052d0808a0cc5ccfd5",
+            "type": "feat",
+            "branch": "dev"
+          },
+          {
+            "sha": "017a89a",
+            "message": "Scale records follow OpenScales OSD 1.1.0 and are written as .osd files; version 0.5.2.39",
+            "body": "codebook_check's scale records (.scales_to_osd()) now meet the OpenScales\nspecification 1.1.0: likert_options run from the lowest to the highest code\nwith one translation key (or null) per point, every item has a type, every\nrecord has translations under \"default\", metacheck's own information is in\nthe top-level _metacheck block, osd_version is \"1.1.0\". .osd_problems()\nchecks a record against the specification's required parts.\n\nrepo_file_metadata(scales = TRUE) writes each scale's record as\nopenscales/<code>/<code>.osd beside the crate; the crate lists the file\n(conformsTo the specification, about its scales) and each metacheck:Scale\npoints to it (subjectOf). No backward compatibility: crates with scales\nmust be made again.",
+            "author": "Lakens",
+            "date": "2026-12-13",
+            "url": "https://github.com/scienceverse/metacheck/commit/017a89ab1eb6de3f81600668d3a1b77d8aa9a4ac",
+            "type": "chore",
+            "branch": "dev"
+          },
+          {
+            "sha": "0db6060",
+            "message": "Merge dev into scale_extraction; version 0.5.2.38",
+            "body": "",
+            "author": "Lakens",
+            "date": "2026-12-13",
+            "url": "https://github.com/scienceverse/metacheck/commit/0db606012fa7545fb0cb93b8988caaf7869957dd",
+            "type": "chore",
+            "branch": "dev"
+          },
+          {
+            "sha": "7aa239f",
+            "message": "Scale detection: selection rule, naming, numbered text answers, copies",
+            "body": "codebook_check (extract_scales = TRUE, still off by default) chooses the\nsets of columns that are scales with a fitted selection rule, names them\nfrom the paper's abbreviations, optionally with the language model\n(llm_scale_names), and from column words; reads rating answers stored as\ntext with their numbers; leaves recoded copies and stored scores out of\nthe rule's sets; marks tests scored correct/incorrect; warns about rating\ncolumns in no scale. repo_file_metadata(scales = TRUE) writes the scales\ninto the RO-Crate (default FALSE: crates are written as before), with a\nscale in copies of one data file described once (sameDataIn).\nValidation results are in scienceverse-database/work/scale_eval/README.md.",
+            "author": "Lakens",
+            "date": "2026-12-13",
+            "url": "https://github.com/scienceverse/metacheck/commit/7aa239f18a85d540f5b64fbd7263395943ea6409",
+            "type": "other",
+            "branch": "dev"
+          },
+          {
+            "sha": "d5bed6c",
+            "message": "Deduplicate OSF/PubPeer lookups, prefetch multi-host report waves, and batch GROBID/corpus workflows",
+            "body": "",
+            "author": "Jakub Werner",
+            "date": "2026-12-12",
+            "url": "https://github.com/scienceverse/metacheck/commit/d5bed6c3d315a1b80a360961657b4e4d150b4ac5",
+            "type": "chore",
+            "branch": "thesanogoeffect/online-perf-workflows"
+          },
+          {
+            "sha": "58fb86f",
+            "message": "Batch and parallelize repository archive metadata and file listings",
+            "body": "",
+            "author": "Jakub Werner",
+            "date": "2026-12-12",
+            "url": "https://github.com/scienceverse/metacheck/commit/58fb86f36fdfc4a35e7eabe3ae76c5f0c6e89260",
+            "type": "other",
+            "branch": "thesanogoeffect/online-perf-archives"
+          },
+          {
+            "sha": "25a8fd9",
+            "message": "Parallelize remote size probes, throttled downloads, zip peeks, and JSON GETs",
+            "body": "",
+            "author": "Jakub Werner",
+            "date": "2026-12-12",
+            "url": "https://github.com/scienceverse/metacheck/commit/25a8fd999cf659d1a9c44c12e3169348710190c0",
+            "type": "other",
+            "branch": "thesanogoeffect/online-perf-archives"
+          },
+          {
+            "sha": "ce01f5b",
+            "message": "Parallelize HTTP batch queries, add session GET coalescing, and batch multi-DOI lookups",
+            "body": "",
+            "author": "Jakub Werner",
+            "date": "2026-12-12",
+            "url": "https://github.com/scienceverse/metacheck/commit/ce01f5b1c49c25146adf4dbfdf9c4021de19ba81",
+            "type": "feat",
+            "branch": "thesanogoeffect/online-perf-archives"
+          },
+          {
+            "sha": "cbaec53",
+            "message": "Merge pull request #825 from scienceverse/xlsx_sheet_memory",
+            "body": "Read large data files without running out of memory, and each file once",
+            "author": "Daniel Lakens",
+            "date": "2026-12-12",
+            "url": "https://github.com/scienceverse/metacheck/commit/cbaec5351fe0068edd40f9ba3a728ca360932cad",
+            "type": "chore",
+            "branch": "dev"
+          },
+          {
+            "sha": "17dba09",
+            "message": "Merge dev into xlsx_sheet_memory: #834 took 0.5.2.36, so this becomes 0.5.2.37; both NEWS entries kept",
+            "body": "",
+            "author": "Lakens",
+            "date": "2026-12-12",
+            "url": "https://github.com/scienceverse/metacheck/commit/17dba095dc560506189bdc1e5668f8e1fd5e7be8",
+            "type": "docs",
+            "branch": "dev"
+          },
+          {
+            "sha": "31d66be",
+            "message": "Merge pull request #834 from scienceverse/docx_refs_trailing",
+            "body": "Text after the reference list is no longer taken as references (0.5.2.36)",
+            "author": "Daniel Lakens",
+            "date": "2026-12-12",
+            "url": "https://github.com/scienceverse/metacheck/commit/31d66bee8ec5bf3ed518f823f616dabec3d425a5",
+            "type": "chore",
+            "branch": "dev"
+          },
+          {
+            "sha": "eec701e",
+            "message": "Text after the reference list is no longer taken as references",
+            "body": "The list under the References heading now ends at its last entry with a\nyear, n.d., in press, forthcoming or a DOI that is not a caption\n(.blk_reference_list_end()); an undated entry right after it still counts\nwhen it has a reference's shape: two full stops inside the line, or one and\na part in brackets, and no caption or note label (.blk_reference_shaped()).\nCaptions, table notes, appendices, questionnaires and statements after the\nlist stay in the text. Applies to .jats_from_blocks() (every format read as\nblocks) and to the Word reader's reference blocks.\n\nOf 271 Word preprints, 31 lose 396 such entries, with no change in\nreferences with a DOI or linked citations; 240 are unchanged. Checked on 66\nunseen Word preprints and on 102 converted to XHTML and DocBook.",
+            "author": "Lakens",
+            "date": "2026-12-12",
+            "url": "https://github.com/scienceverse/metacheck/commit/eec701eb08f3d78d1fa92311c0e23b70fd1ad7d5",
+            "type": "other",
+            "branch": "dev"
+          },
+          {
+            "sha": "e16eaaa",
+            "message": "Merge remote-tracking branch 'origin/dev' into xlsx_sheet_memory",
+            "body": "# Conflicts:\n#\tDESCRIPTION\n#\tNEWS.md",
+            "author": "Lakens",
+            "date": "2026-12-12",
+            "url": "https://github.com/scienceverse/metacheck/commit/e16eaaabf3f4ed282dfa6e14ba959bff2fbab0ea",
+            "type": "other",
+            "branch": "dev"
+          },
+          {
+            "sha": "26d70b3",
+            "message": "Merge pull request #832 from scienceverse/docx_citation_managers",
+            "body": "Word files: read EndNote EN.JS.CITE, Paperpile and Citavi data and citations in notes; no reference listed twice",
+            "author": "Daniel Lakens",
+            "date": "2026-12-12",
+            "url": "https://github.com/scienceverse/metacheck/commit/26d70b399e0fb6e2713a4ec99074ecd450be5ef2",
+            "type": "chore",
+            "branch": "dev"
+          },
+          {
+            "sha": "48c3fc6",
+            "message": "Merge pull request #831 from scienceverse/fix_docx_crossing_tags",
+            "body": "read() of a Word file no longer fails on a citation that crosses bold or italic text or a link",
+            "author": "Daniel Lakens",
+            "date": "2026-12-12",
+            "url": "https://github.com/scienceverse/metacheck/commit/48c3fc6191d4f4f89bbdb0826f0b3138d5c674a7",
+            "type": "chore",
+            "branch": "dev"
+          },
+          {
+            "sha": "ed858ac",
+            "message": "Word files: read EndNote EN.JS.CITE, Paperpile and Citavi data and citations in notes; no reference listed twice",
+            "body": "- EndNote's newer ADDIN EN.JS.CITE field holds the same data as EN.CITE.\n- Paperpile's Word add-in (compressed base64 JSON) and Citavi (base64 JSON\n  with $ref copies) are read, with their bibliography fields.\n- Citation fields in footnotes and endnotes are read for every manager.\n- A reference list under the References heading that no bibliography\n  field marks (Mendeley Cite, EndNote's content control, a list typed by\n  hand) was kept next to the manager's references, so most references\n  were listed twice (10 of 61 Word preprints with a citation manager).\n  It is now parsed and only entries the manager does not have are added\n  (.docx_ref_known()).\n\nOn 270 Word preprints, 17 change as intended and 254 are unchanged.",
+            "author": "Lakens",
+            "date": "2026-12-12",
+            "url": "https://github.com/scienceverse/metacheck/commit/ed858ac91ef25cad9fd42801008b42d135ba84d4",
+            "type": "chore",
+            "branch": "dev"
+          },
+          {
+            "sha": "e77e043",
+            "message": "read() of a Word file no longer fails on a citation that crosses bold or italic text or a link",
+            "body": "In a Word file without citation-manager data, citations found by author and\nyear were wrapped in cross-references by their characters; a citation that\nbegan or ended inside bold text, an italic space or a Paperpile/Zotero link\ngave crossing tags, and the whole paper could not be read. Leading closing\nand trailing opening tags are now left outside the citation, and an element\nthat still crosses it is closed at its edge and opened again on the other\nside (.docx_xref_wrap()). 6 of 270 recent Word preprints were not read and\nnow are; the other 264 give the same references and citations.\n\nThe error for XML metacheck builds that is not well formed now says the\nfault is metacheck's and where to report it.",
+            "author": "Lakens",
+            "date": "2026-12-12",
+            "url": "https://github.com/scienceverse/metacheck/commit/e77e04323fdce3157fe242c9ad2a7edd7283ba15",
+            "type": "chore",
+            "branch": "dev"
+          },
+          {
+            "sha": "dc8fb64",
+            "message": "Merge pull request #829 from scienceverse/dev-module-tortured_phrases",
+            "body": "New module tortured_phrases; the API's default modules are those of report()",
+            "author": "Daniel Lakens",
+            "date": "2026-12-12",
+            "url": "https://github.com/scienceverse/metacheck/commit/dc8fb64c376e8654a25ac50f7714e40078de3e80",
+            "type": "chore",
+            "branch": "dev"
+          }
+        ]
+      },
+      {
+        "owner": "Davidvandijcke",
+        "repo": "coarse",
+        "url": "https://github.com/Davidvandijcke/coarse",
+        "summary": "Summary unavailable.",
+        "commits_since_last": 9,
+        "pushed_at": "2026-11-23T21:23:38Z",
+        "recent_commits": [
+          {
+            "sha": "4f3b2f8",
+            "message": "docs(agent): record the in-sample limit and the unused benchmark material",
+            "body": "The caveats understated the within-arm spread: counting the reconstructed\nround-1-only arm, nine psi swarm runs span 3 to 9 of 16, which is wider than\nevery between-arm gap in the tables, most of which are single runs. Two of\nthose runs tie the single-prompt baseline, so no swarm average is quotable.\n\nAlso records what a wider measurement already has to work with. Four of the\nfive papers in data/refine_examples carry two independent reference reviews\nand only psi is staged in evals/papers, so the whole cross-reference\nexperiment ran on the paper the role prompts were written against. The union\nof two reviewers' lists relaxes the limit that bound that experiment, and\ntheir intersection gives the inter-referee agreement this has never measured.",
+            "author": "Davidvandijcke",
+            "date": "2026-11-23",
+            "url": "https://github.com/Davidvandijcke/coarse/commit/4f3b2f850092d3d333b352c45ff16065c33c85f4",
+            "type": "other",
+            "branch": "feat/agentic-review-harness"
+          },
+          {
+            "sha": "ce9f982",
+            "message": "docs(agent): trace all six round-2 findings, note judge inconsistency",
+            "body": "Each of the six findings the cross-reference round produced is now\ntraced to the comment it became and that comment's adjudication, rather\nthan inferred from the good-claim delta. Four are supported and\nsubstantive, which is what the earlier text asserted; it is now checked.\n\nAlso records that the judge returns opposite verdicts on the same defect\nwithin one arm: run 21's arm A raises the Claims 5/6 conditioning-event\ndefect in two differently worded comments and the judge calls one\nsupported and substantive, the other unsupported and not substantive,\nthe second because it objects to the chosen counterexample rather than\nto the defect. That is part of why a single run's bad count is noisy.",
+            "author": "Davidvandijcke",
+            "date": "2026-11-23",
+            "url": "https://github.com/Davidvandijcke/coarse/commit/ce9f982a77fbc94329c83d22e4e02667ea67c463",
+            "type": "other",
+            "branch": "feat/agentic-review-harness"
+          },
+          {
+            "sha": "74bcd85",
+            "message": "docs(agent): correct the cross-reference verdict to unresolved",
+            "body": "The previous commit reported the paired A/B as settled against the\nround. That overstated it, and in the one direction the preregistration\nforbids: a result in the \"otherwise\" branch is not a win for either\nside, and the noise-floor argument cuts both ways, since four pairs\ncannot establish an absence either.\n\nTwo things the earlier write-up left out. The round's output is mostly\nsound: six confirmed findings across four pairs, four of which became\nsupported-and-substantive claims, with d_good non-negative in every pair\nand positive in three. And only one of those four was a reference item,\nso recall against a fixed 16-item list scores the round near zero by\nconstruction. That metric, not the thresholds, is what binds here.\n\nRun 23's d_bad of +2 is also not cleanly the round's: the editor dropped\none round-1 bad claim and created another by splitting a comment, and of\nthe round's own two, one is a real constant mismatch that the editor\nwrote up as a typo and the judge then called cosmetic. Traces both.\n\nThe rule still says keep rounds=2 off, and it stays off. The claim that\nit was measured worthless is withdrawn.",
+            "author": "Davidvandijcke",
+            "date": "2026-11-23",
+            "url": "https://github.com/Davidvandijcke/coarse/commit/74bcd85ce75a62015e23bab149598b89e69bf526",
+            "type": "other",
+            "branch": "feat/agentic-review-harness"
+          },
+          {
+            "sha": "6d26625",
+            "message": "docs(agent): the paired cross-reference A/B settles against the round",
+            "body": "Four matched pairs on psi. Mean d_recall +0.50 against a ship threshold\nof +1.0, mean d_bad +0.25 against a threshold of 0, so the preregistered\nverdict is leave as is: rounds=2 implemented, rounds=1 default, off.\n\nThe means are not the interesting part. Run 22's second round produced\nno findings, so both arms handed the editor the identical four findings\nand both produced four comments and eight adjudicated claims, and recall\nstill differed by one. That is the noise floor of this measurement, and\nit is the same size as the round's only gain. That gain is real and\ntraceable: run 21's round-2 finding about Proposition 3's step count\ndepending on the variance estimate becomes arm B's comment 11 and\nmatches reference finding O1b, and arm A has no comment on that defect.\nAcross four pairs the round produced six extra confirmed findings and\nbought one reference match, while run 23's four extra findings matched\nnothing and added two claims that were not supported-and-substantive.\n\nRemoving the planner variance did not reveal a signal underneath it.",
+            "author": "Davidvandijcke",
+            "date": "2026-11-23",
+            "url": "https://github.com/Davidvandijcke/coarse/commit/6d26625d92dc3f88910005a76a206485c40ab1fd",
+            "type": "other",
+            "branch": "feat/agentic-review-harness"
+          },
+          {
+            "sha": "bf5c9d4",
+            "message": "docs(agent): record the rewriting inconsistency, retire stale caveats",
+            "body": "The agent editor applies a refuter's corrected_claim while the pipeline\ngate behind --refute deliberately does not, because applying it was\nmeasured to be the source of that stage's apparent precision gain. A\nrefuter in the agent path can therefore still author review prose. Left\nalone rather than changed mid-experiment, and recorded so it is resolved\nbefore agent mode is offered to anyone.\n\nAlso drops two caveats about the macro-issue gate and its\ndeletion-narrowing, which were removed on the comments-only decision.",
+            "author": "Davidvandijcke",
+            "date": "2026-11-23",
+            "url": "https://github.com/Davidvandijcke/coarse/commit/bf5c9d49e763538e987d11fc61d7c217b3b18899",
+            "type": "other",
+            "branch": "feat/agentic-review-harness"
+          },
+          {
+            "sha": "4b5b2f3",
+            "message": "feat(evals): reconstruct the paired round-1 arm from a kept workspace",
+            "body": "Rebuilds arm A by running the same _assemble over the round-1 confirmed\nfindings and their stored verdicts, in a fresh workspace holding only\nthose findings and no board. Nothing is re-rolled: no planner, no\ninvestigator, no refuter. The one new call per run is the editor.\n\nA cross-reference finding's target id ends in x, which is how the second\nround's output is excluded, and each candidate's full verdict is on disk\nincluding corrected_claim and severity_after_review, the two fields the\neditor prompt reads. So both arms share one plan, one first pass and one\nset of round-1 verdicts, which is what the paired design requires.\n\nRefuses to write anything unless the editor really ran. _assemble falls\nback to a deterministic ledger render when the editor fails, which is\nright in production and wrong here: a first attempt 401'd on every call\nand wrote four arm-A reviews that were ledger dumps, which would have\nbeen scored against arm B's edited reviews as if the pair were matched\non the editor. Those were discarded.",
+            "author": "Davidvandijcke",
+            "date": "2026-11-23",
+            "url": "https://github.com/Davidvandijcke/coarse/commit/4b5b2f35655850744aa1305b465abbb2beb9f9e3",
+            "type": "feat",
+            "branch": "feat/agentic-review-harness"
+          },
+          {
+            "sha": "9d7832d",
+            "message": "fix(evals): wire emit_round1_review so a paired run emits arm A",
+            "body": "The four paired runs exited 0 and produced no arm A. run_arm.py set\nrounds=2 and then looked for workspace/review_round1.json, which\nrun_agentic_review writes only when emit_round1_review=True. The save\nside was guarded by is_file(), so the pairing was skipped in silence.\nThe orchestrator test for the flag passed throughout; nothing asserted\nthat the harness sets it.\n\nWires the flag, adds a test that pins it, and records the deviation in\nthe preregistration before any scoring runs. Arm A is reconstructed from\nthe kept workspaces rather than re-running: the findings and the full\nrefutation verdicts, including the two fields the editor prompt reads,\nwere all written to disk before the second round began, and a\ncross-reference finding carries an x in its target id so the rounds\nseparate exactly. Thresholds unchanged.",
+            "author": "Davidvandijcke",
+            "date": "2026-11-23",
+            "url": "https://github.com/Davidvandijcke/coarse/commit/9d7832d0be04589e5998a8e6f904019326afee58",
+            "type": "fix",
+            "branch": "feat/agentic-review-harness"
+          },
+          {
+            "sha": "9487f81",
+            "message": "feat(evals): add the preregistered analysis for the cross-reference A/B",
+            "body": "analyze_xref.py pairs each agent_swarm_xref run with its agent_swarm_r1 twin\nand applies the decision rule in PREREGISTRATION_xref.md: per-run differences\nin recall and in bad claims, their means, and which of ship / delete / leave\nthe thresholds select. The thresholds are module constants so that changing\none after the runs shows up in a diff.\n\nBad claims are counted as supported-AND-substantive failures rather than\nsupported alone, because an is-this-supported test is satisfiable by hedging\nand has already misled this branch once.",
+            "author": "David Van Dijcke",
+            "date": "2026-11-23",
+            "url": "https://github.com/Davidvandijcke/coarse/commit/9487f8164f5d959ed530d6e63857df130cf9486d",
+            "type": "feat",
+            "branch": "feat/agentic-review-harness"
+          },
+          {
+            "sha": "8e0ba79",
+            "message": "feat(evals): make the cross-reference A/B paired, and preregister its analysis",
+            "body": "The first A/B compared independent runs, and the dominant noise source is the\nplanner: it emits different investigation targets every run and recall follows\nthe targets. Five baseline runs spanned 3 to 7 of 16 findings, so an unpaired\ncomparison spends most of its power on that variance -- which is why two runs\ncould not separate an effect from noise.\n\nThe cross-reference round is an increment on the first pass, so one run can\nemit both arms. run_agentic_review now refutes round 1, assembles the review\nthe first pass alone would have produced, then runs the second round, refutes\nonly its new findings, and assembles the full review. Both arms share one\nplan, one first pass and one set of round-1 verdicts; a round-1 finding is\nrefuted once and its verdict reused. The pairing costs one extra editor call,\nand a test asserts there is one refuter per candidate rather than one per\ncandidate per arm.\n\nevals/PREREGISTRATION_xref.md states the design, the metrics, and the decision\nrule for shipping, deleting or leaving the round as it is, before the runs it\nanalyses. Three measurements in this branch have already been withdrawn, twice\nbecause the analysis was chosen after the numbers were visible.\n\nAlso refactors the refute and assemble steps out of run_agentic_review so both\narms go through identical code.",
+            "author": "David Van Dijcke",
+            "date": "2026-11-23",
+            "url": "https://github.com/Davidvandijcke/coarse/commit/8e0ba79b393cbfa5391efe889f4ec86114205735",
+            "type": "feat",
+            "branch": "feat/agentic-review-harness"
+          }
+        ]
+      },
+      {
+        "owner": "cjvanlissa",
+        "repo": "worcs",
+        "url": "https://github.com/cjvanlissa/worcs",
+        "summary": "Summary unavailable.",
+        "commits_since_last": 2,
+        "pushed_at": "2026-12-05T15:54:47Z",
+        "recent_commits": [
+          {
+            "sha": "6e0cc41",
+            "message": "Deploying to gh-pages from @ cjvanlissa/worcs@800069bdb3942b179d4bbe21826c6d677b25670b \ud83d\ude80",
+            "body": "",
+            "author": "cjvanlissa",
+            "date": "2026-12-05",
+            "url": "https://github.com/cjvanlissa/worcs/commit/6e0cc4130e22f24bf3a8cffc876219e14e860241",
+            "type": "other",
+            "branch": "gh-pages"
+          },
+          {
+            "sha": "800069b",
+            "message": "trying to fix git_remote_connect bug",
+            "body": "",
+            "author": "cjvanlissa",
+            "date": "2026-12-05",
+            "url": "https://github.com/cjvanlissa/worcs/commit/800069bdb3942b179d4bbe21826c6d677b25670b",
+            "type": "fix",
+            "branch": "master"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "generated_at": "2026-12-13T04:08:13.346881+00:00",
     "narrative": "",
     "repos": [
@@ -30568,522 +31014,6 @@
             "url": "https://github.com/cjvanlissa/worcs/commit/d883359de0250edf90f4f88c2384bdb23e2d1d9f",
             "type": "other",
             "branch": "master"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "generated_at": "2026-11-04T04:53:33.167610+00:00",
-    "narrative": "",
-    "repos": [
-      {
-        "owner": "Davidvandijcke",
-        "repo": "coarse",
-        "url": "https://github.com/Davidvandijcke/coarse",
-        "summary": "Summary unavailable.",
-        "commits_since_last": 18,
-        "pushed_at": "2026-10-05T19:23:40Z",
-        "recent_commits": [
-          {
-            "sha": "7af2cca",
-            "message": "fix: preserve native Unicode text and avoid unused credential loading (#309)",
-            "body": "",
-            "author": "David Van Dijcke",
-            "date": "2026-10-05",
-            "url": "https://github.com/Davidvandijcke/coarse/commit/7af2cca465dffb31337fa50b9f95ce956d348a32",
-            "type": "fix",
-            "branch": "dev"
-          },
-          {
-            "sha": "a15825c",
-            "message": "fix: preserve native Unicode text and avoid unused credential loading",
-            "body": "",
-            "author": "Davidvandijcke",
-            "date": "2026-10-05",
-            "url": "https://github.com/Davidvandijcke/coarse/commit/a15825cc290a3b5fc1a6dce800b9959d6176ad51",
-            "type": "fix",
-            "branch": "codex/native-pilot-text"
-          },
-          {
-            "sha": "a81633d",
-            "message": "Clarify native pilot app handoff (#308)",
-            "body": "* fix(web): clarify native pilot app handoff copy\n\n* docs: clarify native pilot publication lifetime",
-            "author": "David Van Dijcke",
-            "date": "2026-10-05",
-            "url": "https://github.com/Davidvandijcke/coarse/commit/a81633d58a403539cdc6b9064414dee9f9cb760c",
-            "type": "other",
-            "branch": "codex/native-pilot-text"
-          },
-          {
-            "sha": "e76c24c",
-            "message": "docs: clarify native pilot publication lifetime",
-            "body": "",
-            "author": "Davidvandijcke",
-            "date": "2026-10-05",
-            "url": "https://github.com/Davidvandijcke/coarse/commit/e76c24cd52cf5d4be93c8a3f5c6cf6fa3a4714d8",
-            "type": "other",
-            "branch": "codex/native-pilot-copy"
-          },
-          {
-            "sha": "22c9e76",
-            "message": "fix(web): clarify native pilot app handoff copy",
-            "body": "",
-            "author": "Davidvandijcke",
-            "date": "2026-10-05",
-            "url": "https://github.com/Davidvandijcke/coarse/commit/22c9e76ee2e9a5ba2a213dbb87a164b9a2ec9a56",
-            "type": "fix",
-            "branch": "codex/native-pilot-copy"
-          },
-          {
-            "sha": "1132cb4",
-            "message": "Add opt-in native app review pilot (#307)",
-            "body": "* feat: add opt-in native app review pilot\n\n* fix: preserve native author notes and checkpoint dependencies",
-            "author": "David Van Dijcke",
-            "date": "2026-10-05",
-            "url": "https://github.com/Davidvandijcke/coarse/commit/1132cb49062633510e34ae3067fe9a3b3834b9cd",
-            "type": "feat",
-            "branch": "codex/native-pilot-copy"
-          },
-          {
-            "sha": "be810bb",
-            "message": "fix: preserve native author notes and checkpoint dependencies",
-            "body": "",
-            "author": "Davidvandijcke",
-            "date": "2026-10-05",
-            "url": "https://github.com/Davidvandijcke/coarse/commit/be810bbfbd6898e179c3995c63fcbadde0087538",
-            "type": "fix",
-            "branch": "codex/native-review-pilot"
-          },
-          {
-            "sha": "91e17db",
-            "message": "feat: add opt-in native app review pilot",
-            "body": "",
-            "author": "Davidvandijcke",
-            "date": "2026-10-05",
-            "url": "https://github.com/Davidvandijcke/coarse/commit/91e17dbecc2657478cb68aceee045a11326bc359",
-            "type": "feat",
-            "branch": "codex/native-review-pilot"
-          },
-          {
-            "sha": "2e813b2",
-            "message": "Merge pull request #306 from Davidvandijcke/dev",
-            "body": "Release v1.9.6: fix subscription handoff links",
-            "author": "David Van Dijcke",
-            "date": "2026-10-05",
-            "url": "https://github.com/Davidvandijcke/coarse/commit/2e813b28b76ee0679aa48bb174f6de8700f692db",
-            "type": "other",
-            "branch": "main"
-          },
-          {
-            "sha": "6aedb6f",
-            "message": "Fix Markdown-wrapped subscription review handoffs (#305)",
-            "body": "* fix: normalize Markdown-wrapped subscription handoff URLs\n\n* test: exercise all subscription handoff transports and shell arguments\n\n* release: prepare subscription handoff hotfix v1.9.6\n\n* docs: synchronize README with hotfix package version",
-            "author": "David Van Dijcke",
-            "date": "2026-10-05",
-            "url": "https://github.com/Davidvandijcke/coarse/commit/6aedb6f55d3635df462dac8130cc4497726d8648",
-            "type": "fix",
-            "branch": "codex/native-pilot-copy"
-          },
-          {
-            "sha": "38e7e64",
-            "message": "docs: synchronize README with hotfix package version",
-            "body": "",
-            "author": "Davidvandijcke",
-            "date": "2026-10-05",
-            "url": "https://github.com/Davidvandijcke/coarse/commit/38e7e640a737805869b29659c65ceb822eb1c407",
-            "type": "docs",
-            "branch": "codex/fix-handoff-markdown"
-          },
-          {
-            "sha": "72063e2",
-            "message": "release: prepare subscription handoff hotfix v1.9.6",
-            "body": "",
-            "author": "Davidvandijcke",
-            "date": "2026-10-05",
-            "url": "https://github.com/Davidvandijcke/coarse/commit/72063e20b0c917bc8daeb1008506fd47c689a15d",
-            "type": "chore",
-            "branch": "codex/fix-handoff-markdown"
-          },
-          {
-            "sha": "1736525",
-            "message": "test: exercise all subscription handoff transports and shell arguments",
-            "body": "",
-            "author": "Davidvandijcke",
-            "date": "2026-10-05",
-            "url": "https://github.com/Davidvandijcke/coarse/commit/1736525fc748154715cefa0d3ff05abf30ac1678",
-            "type": "test",
-            "branch": "codex/fix-handoff-markdown"
-          },
-          {
-            "sha": "f9e66a6",
-            "message": "fix: normalize Markdown-wrapped subscription handoff URLs",
-            "body": "",
-            "author": "Davidvandijcke",
-            "date": "2026-10-05",
-            "url": "https://github.com/Davidvandijcke/coarse/commit/f9e66a631b57894d00549376f21ceac4310e4834",
-            "type": "fix",
-            "branch": "codex/fix-handoff-markdown"
-          },
-          {
-            "sha": "f02f00e",
-            "message": "Merge pull request #304 from Davidvandijcke/dev",
-            "body": "Release v1.9.5: current model defaults and subscription handoffs",
-            "author": "David Van Dijcke",
-            "date": "2026-10-05",
-            "url": "https://github.com/Davidvandijcke/coarse/commit/f02f00e8208bc65a065409e845da4099be19e0a4",
-            "type": "other",
-            "branch": "main"
-          },
-          {
-            "sha": "1a0cb67",
-            "message": "Refresh model defaults and Claude Code/Codex handoffs for October (#303)",
-            "body": "* Refresh October model defaults and subscription handoffs\n\n* Verify native handoffs and update urllib3 security floor",
-            "author": "David Van Dijcke",
-            "date": "2026-10-05",
-            "url": "https://github.com/Davidvandijcke/coarse/commit/1a0cb67aedd3aede256802319339865dddcd1ec4",
-            "type": "other",
-            "branch": "codex/fix-handoff-markdown"
-          },
-          {
-            "sha": "bba0213",
-            "message": "Verify native handoffs and update urllib3 security floor",
-            "body": "",
-            "author": "Davidvandijcke",
-            "date": "2026-10-05",
-            "url": "https://github.com/Davidvandijcke/coarse/commit/bba0213481ec6417e037063ec1776c39cfa7424e",
-            "type": "other",
-            "branch": "fix/october-model-refresh"
-          },
-          {
-            "sha": "23aac17",
-            "message": "Refresh October model defaults and subscription handoffs",
-            "body": "",
-            "author": "Davidvandijcke",
-            "date": "2026-10-05",
-            "url": "https://github.com/Davidvandijcke/coarse/commit/23aac179ca8813678c38b02f66d810567bddbf5d",
-            "type": "other",
-            "branch": "fix/october-model-refresh"
-          }
-        ]
-      },
-      {
-        "owner": "JamieCummins",
-        "repo": "regcheck",
-        "url": "https://github.com/JamieCummins/regcheck",
-        "summary": "Summary unavailable.",
-        "commits_since_last": 13,
-        "pushed_at": "2026-11-02T11:44:08Z",
-        "recent_commits": [
-          {
-            "sha": "93a2171",
-            "message": "Bump Authlib 1.7.2 -> 1.9.1 for new security advisories",
-            "body": "CI's dependency audit started failing on eight advisories published\nagainst Authlib 1.7.2 (PYSEC-2026-4354..4360, CVE-2026-96760,\nCVE-2026-116672); 1.9.1 fixes all of them. Only authlib changes in the\nhash-locked requirements.lock.",
-            "author": "Jamie Cummins",
-            "date": "2026-11-02",
-            "url": "https://github.com/JamieCummins/regcheck/commit/93a21716b8576c8189420eb0681feea8c9f4bd3e",
-            "type": "feat",
-            "branch": "main"
-          },
-          {
-            "sha": "c9242e9",
-            "message": "Match target studies whose labels carry a title",
-            "body": "A real gpt-5.5 run on Yu et al. (2024) labelled studies as\n'Study 4: Feeling Gratitude Toward Close Versus Distant Others'; the\ntrailing-token match found no number, so 'Study 4' resolved to nothing\nand isolation fell back to the generative method. The study number is\nnow taken from 'Study/Experiment N' anywhere in the label first.",
-            "author": "Jamie Cummins",
-            "date": "2026-11-02",
-            "url": "https://github.com/JamieCummins/regcheck/commit/c9242e9e1a79bd000c536bdffeb5d27adbaf590e",
-            "type": "other",
-            "branch": "main"
-          },
-          {
-            "sha": "8d893c7",
-            "message": "Label-based multi-study isolation in production",
-            "body": "Isolation now defaults to the label method prototyped in\nbenchmarks/parser_eval/study_labels.py: one experiment-model call labels\nevery paragraph and sentence of the paper by study (labels only, no\ntext), and the target study's text is assembled deterministically from\nthe paper's own sentences (shared + target units, in order). Text is\nverbatim, so nothing is paraphrased or dropped by regeneration; sentences\nimported through a cross-reference carry a short\n'[From Study X, cited for: <aspect>]' prefix, and the judge prompt now\nsays the target's own text takes precedence over imported lines.\n\nNew backend/services/study_labels.py holds the pure parts: a segmenter\nthat also handles PDF text layers (hard wraps, no blank lines, heading\nlines, tables), the labelling prompt, label validation, target matching\n(\"2\" / \"Study 2\" / \"Experiment 2\" / single-study papers) and the filter.\nOn the CLI the labels are cached per paper, so every study of a paper\nreuses one labelling call.\n\nextract_experiment_specific_paper_text dispatches by method\n(ISOLATION_METHOD, default labels) and falls back to the generative\nrewrite when labelling fails; results and Redis record\nmulti_study_isolation_method and the fallback reason. Multi-study and\nsupplement runs now build the paper evidence from the original document,\nwith isolated chunks placed on its pages by word alignment.",
-            "author": "Jamie Cummins",
-            "date": "2026-11-02",
-            "url": "https://github.com/JamieCummins/regcheck/commit/8d893c7d3584e6809a00d2a79134b19fa417f109",
-            "type": "other",
-            "branch": "main"
-          },
-          {
-            "sha": "b830630",
-            "message": "One canonical text per document",
-            "body": "The selected parser's output is now the single text the judge, retrieval\nand the evidence text pane use. Previously, whenever the evidence viewer\nwas built (every web run), PDFs were re-chunked from PyMuPDF's text\nlayer and that text replaced the parser output, so GROBID/DPT2/bibr\nresults never reached the judge and partially scanned PDFs lost their\nOCR. build_pdf_evidence_source now chunks the parser text and places each\nchunk on the pages by aligning its words to the PDF word stream\n(_DocumentWords: tolerant of running heads, page numbers and page\nbreaks); unplaceable chunks carry no offsets so the viewer searches\ninstead. Without parser text the text layer stays canonical.\n\nCorpora built without the evidence viewer (plain CLI, eval scripts,\nlazy builds in run_comparison) now use corpus_segments, the same\nchunking, display normalisation and reference flags as the evidence\nbuilder, so both paths embed identical segments. PDF registrations get\nthe same clean_document_text pass as other formats; number-only lines\nare dropped only for PDF-derived text (an OSF answer of \"300\" was being\ndeleted). Corpus truncation at MAX_EMBEDDING_SEGMENTS is now logged.",
-            "author": "Jamie Cummins",
-            "date": "2026-11-02",
-            "url": "https://github.com/JamieCummins/regcheck/commit/b8306308a59d725eef29073e45f904aec5bb203b",
-            "type": "other",
-            "branch": "main"
-          },
-          {
-            "sha": "22b8e46",
-            "message": "Judge independent dimensions in parallel",
-            "body": "All three orchestrators now dispatch dimensions through one helper,\n_judge_dimensions. Without --append-previous-output the dimensions are\nindependent and run concurrently (DIMENSION_CONCURRENCY, default 4, per\njob); partial and final results stay in dimension order. With the append\nchain they run strictly in sequence as before.\n\nCorpora are built once before fan-out (_ensure_text_corpora), which also\nstops consensus strands from embedding the same documents once per\nvoter; the lazily-built full-paper corpus is guarded by a lock. Because\nparallel threads write relevance scores into the shared evidence\nmanifest, it is persisted once after the dimensions finish (and per\ndimension only in the sequential case).",
-            "author": "Jamie Cummins",
-            "date": "2026-11-02",
-            "url": "https://github.com/JamieCummins/regcheck/commit/22b8e4677ca5c242d6b25de47f60c55771bb838c",
-            "type": "chore",
-            "branch": "main"
-          },
-          {
-            "sha": "747be47",
-            "message": "Worker: oldest-first queue, independent heartbeat, evidence off the loop",
-            "body": "Producers now LPUSH and the worker keeps popping the tail (BRPOPLPUSH),\nso jobs run first-in-first-out; jobs reclaimed from a dead worker are\nRPUSHed to the tail and run next. The heartbeat is refreshed by its own\ntask every TTL/3 instead of once per dequeue iteration, which stalled\nwhile all job slots were busy and let a peer reclaim (and re-run) live\njobs. The orchestrators' synchronous evidence building and corpus\nembedding now run via asyncio.to_thread so they no longer block the\nevent loop (and with it the heartbeat and other jobs).",
-            "author": "Jamie Cummins",
-            "date": "2026-11-02",
-            "url": "https://github.com/JamieCummins/regcheck/commit/747be47a18b7f29343e789297b5b21f9cf77cb89",
-            "type": "chore",
-            "branch": "main"
-          },
-          {
-            "sha": "450793a",
-            "message": "Keep supplements out of the references section; fix label-not-found framing",
-            "body": "Supplementary material appended after a paper's reference list was\nflagged in_references and dropped from retrieval, disabling --supplement.\nThe references span now ends at the next merged-document separator\n(DOCUMENT_SEPARATOR_RE), in both the evidence-builder flags and the\nheading fallback in _reference_chunk_ids, and the separator line is a\nchunk boundary.\n\nFor label_not_found_full_text runs the judge was told the paper reports\nseveral studies and was pre-filtered; it now gets a variant that says the\nlabel is absent, the excerpts are unfiltered, and the paper may report a\nsingle study.",
-            "author": "Jamie Cummins",
-            "date": "2026-11-02",
-            "url": "https://github.com/JamieCummins/regcheck/commit/450793acaa1caedb083a9fbff52a9b2a27ce8d4d",
-            "type": "fix",
-            "branch": "main"
-          },
-          {
-            "sha": "1dea6b3",
-            "message": "Price gpt-6.1-terra in the cost table",
-            "body": "Standard-tier OpenAI pricing for <=272K-token context ($1.00 input,\n$5.00 output per 1M tokens), so llm_usd is estimated instead of 0.0.",
-            "author": "Jamie Cummins",
-            "date": "2026-11-02",
-            "url": "https://github.com/JamieCummins/regcheck/commit/1dea6b356e228f7ba49c5aac654ea8de407e5610",
-            "type": "other",
-            "branch": "main"
-          },
-          {
-            "sha": "7997b43",
-            "message": "Surface supplement references; add --supplement to the CLI",
-            "body": "Detect references to supplementary material in the paper body\n(supplement/supplemental/supplementary, supporting information, online\nmaterial[s]; the trailing reference list is ignored) and record\npaper_references_supplement plus up to three matched snippets\n(paper_supplement_mentions) on the result. When the paper points to a\nsupplement the run lacks, the judge is told to say so for unlocated\nregistered elements. The CLI's repeatable --supplement PATH (and a\n'supplement' batch-manifest column) appends parsed supplements to the\npaper under labelled separators, after isolation so they are never\ntrimmed; supplying them suppresses the judge note.",
-            "author": "Jamie Cummins",
-            "date": "2026-11-02",
-            "url": "https://github.com/JamieCummins/regcheck/commit/7997b4337a44467c3d7248a53e53b2778883847a",
-            "type": "feat",
-            "branch": "main"
-          },
-          {
-            "sha": "9c61c45",
-            "message": "Readable JATS tables; isolation retains footnotes and table notes",
-            "body": "extract_text_from_xml now emits one line per <tr> with cells joined by\n' | ' (block tags inside a cell become spaces), drops layout whitespace\nbetween table elements, and keeps <label>/<caption> before the table\nbody and table-wrap-foot notes after it. The isolation prompt explicitly\nretains footnotes, table notes, captions, table contents and author\nnotes attached to included content; bumps _ISOLATION_PROMPT_VERSION.",
-            "author": "Jamie Cummins",
-            "date": "2026-11-02",
-            "url": "https://github.com/JamieCummins/regcheck/commit/9c61c45d1ff9660094d95b201cec37268490810f",
-            "type": "other",
-            "branch": "main"
-          },
-          {
-            "sha": "c8d5bd7",
-            "message": "Ask the judge for likely alternatives; guarantee a semantic floor",
-            "body": "The unlocated_in_* instructions now ask for synonyms AND the most likely\nalternatives a deviating document would state instead (pairwise ->\nlistwise, Prolific -> MTurk), which the literal scan searches. Term\nparsing accepts comma/semicolon/'or' separators, keeps parenthesised\nsemicolons inside one element, and folds hyphens. _targeted_element_search\nreturns the top semantic hits even below the threshold when the literal\nscan finds nothing, and reserves slots so literal hits are not crowded\nout by scored semantic hits.",
-            "author": "Jamie Cummins",
-            "date": "2026-11-02",
-            "url": "https://github.com/JamieCummins/regcheck/commit/c8d5bd7d0960a74f55aaf927edd24a638005eb2c",
-            "type": "other",
-            "branch": "main"
-          },
-          {
-            "sha": "5203713",
-            "message": "Targeted verification searches the true full paper",
-            "body": "When multi-study isolation trimmed the paper, thread the pre-isolation\ntext into run_comparison and build a lazily-created, cached FULLPAPER_\ncorpus used only by _targeted_element_search for paper-side elements,\nso footnotes and sections dropped by isolation stay reachable. Hits\nalready shown to the judge are de-duplicated by text containment;\nhits from outside the isolated text are prefixed with\n[outside the isolated target-study text] and the block explains how to\nweigh them. Registration-side searches and reference-chunk exclusion are\nunchanged.",
-            "author": "Jamie Cummins",
-            "date": "2026-11-02",
-            "url": "https://github.com/JamieCummins/regcheck/commit/52037136a90eca79afab5a35a7cf502794acbca9",
-            "type": "other",
-            "branch": "main"
-          },
-          {
-            "sha": "0dee77b",
-            "message": "Isolation quality gate with full-text fallback and label pre-check",
-            "body": "Reject refusal-shaped or near-empty isolation output (shorter than\nmax(2000 chars, 5% of the paper), capped at half the source), never cache\nit, and fall back to the full paper with multi_study_isolation=\n\"fallback_full_text\". Skip isolation entirely when the study label (or a\nStudy/Experiment variant) never occurs in the paper\n(\"label_not_found_full_text\"). Multi-pass ensembles drop refused drafts\nbefore the union. The isolation status is mirrored onto ComparisonResult\nand the CLI batch summary so Redis-less runs can detect it; the report\nbanner covers the new statuses. Bumps _ISOLATION_PROMPT_VERSION.",
-            "author": "Jamie Cummins",
-            "date": "2026-11-02",
-            "url": "https://github.com/JamieCummins/regcheck/commit/0dee77be0fdb40cdd0700a57f601627093a2b328",
-            "type": "other",
-            "branch": "main"
-          }
-        ]
-      },
-      {
-        "owner": "MicheleNuijten",
-        "repo": "statcheck",
-        "url": "https://github.com/MicheleNuijten/statcheck",
-        "summary": "Summary unavailable.",
-        "commits_since_last": 6,
-        "pushed_at": "2026-10-29T13:57:18Z",
-        "recent_commits": [
-          {
-            "sha": "1088bb1",
-            "message": "Merge pull request #121 from MicheleNuijten/update-manual",
-            "body": "Add the statcheck manual source (updated for 1.6.1)",
-            "author": "Mich\u00e8le Nuijten",
-            "date": "2026-10-29",
-            "url": "https://github.com/MicheleNuijten/statcheck/commit/1088bb199331145c4eaa4cbdb14e79ba02bafa92",
-            "type": "other",
-            "branch": "master"
-          },
-          {
-            "sha": "0251fa8",
-            "message": "don't sync rsconnect files (to publish manual)",
-            "body": "",
-            "author": "MicheleNuijten",
-            "date": "2026-10-29",
-            "url": "https://github.com/MicheleNuijten/statcheck/commit/0251fa8bf03f598fa5a89958eb050d7e573d0706",
-            "type": "other",
-            "branch": "master"
-          },
-          {
-            "sha": "b67f521",
-            "message": "small fixes",
-            "body": "",
-            "author": "MicheleNuijten",
-            "date": "2026-10-29",
-            "url": "https://github.com/MicheleNuijten/statcheck/commit/b67f5214b899f6a4c2d21dd06b38ebd2bd04f786",
-            "type": "other",
-            "branch": "master"
-          },
-          {
-            "sha": "7d4b667",
-            "message": "type setting",
-            "body": "",
-            "author": "MicheleNuijten",
-            "date": "2026-10-29",
-            "url": "https://github.com/MicheleNuijten/statcheck/commit/7d4b66754126292d77dc1fc1becdb3aef38cc7c5",
-            "type": "other",
-            "branch": "master"
-          },
-          {
-            "sha": "7403951",
-            "message": "restructure some text",
-            "body": "",
-            "author": "MicheleNuijten",
-            "date": "2026-10-29",
-            "url": "https://github.com/MicheleNuijten/statcheck/commit/7403951adc699710248d80b48f3aa6fedf342b99",
-            "type": "refactor",
-            "branch": "master"
-          },
-          {
-            "sha": "03f602d",
-            "message": "update text and add additional screenshots and figs",
-            "body": "",
-            "author": "MicheleNuijten",
-            "date": "2026-10-29",
-            "url": "https://github.com/MicheleNuijten/statcheck/commit/03f602d1e61e76efb44e82e82a45fe4a13af2107",
-            "type": "feat",
-            "branch": "master"
-          }
-        ]
-      },
-      {
-        "owner": "brandmaier",
-        "repo": "reproducibleRchunks",
-        "url": "https://github.com/brandmaier/reproducibleRchunks",
-        "summary": "Summary unavailable.",
-        "commits_since_last": 3,
-        "pushed_at": "2026-10-22T11:46:24Z",
-        "recent_commits": [
-          {
-            "sha": "eabbdb8",
-            "message": "updated JSON files for vignettes",
-            "body": "",
-            "author": "brandmaier",
-            "date": "2026-10-22",
-            "url": "https://github.com/brandmaier/reproducibleRchunks/commit/eabbdb8b4a66c3b2386c824fe49b5c37b1b5f064",
-            "type": "docs",
-            "branch": "main"
-          },
-          {
-            "sha": "376f7e2",
-            "message": "updated docs/vignettes",
-            "body": "",
-            "author": "brandmaier",
-            "date": "2026-10-22",
-            "url": "https://github.com/brandmaier/reproducibleRchunks/commit/376f7e25612ec8b26a9b5c790cd0beaf4eede676",
-            "type": "docs",
-            "branch": "main"
-          },
-          {
-            "sha": "f494d4c",
-            "message": "vignettes",
-            "body": "",
-            "author": "brandmaier",
-            "date": "2026-10-22",
-            "url": "https://github.com/brandmaier/reproducibleRchunks/commit/f494d4cf88aea95c861814c6d795a452215d59e1",
-            "type": "docs",
-            "branch": "main"
-          }
-        ]
-      },
-      {
-        "owner": "quest-bih",
-        "repo": "oddpub",
-        "url": "https://github.com/quest-bih/oddpub",
-        "summary": "Summary unavailable.",
-        "commits_since_last": 2,
-        "pushed_at": "2026-10-23T12:35:51Z",
-        "recent_commits": [
-          {
-            "sha": "16a3cea",
-            "message": "version bump",
-            "body": "",
-            "author": "ontogenerator",
-            "date": "2026-10-23",
-            "url": "https://github.com/quest-bih/oddpub/commit/16a3cea30aa4742fc6a6fb5321f58864ffb9dbae",
-            "type": "chore",
-            "branch": "main"
-          },
-          {
-            "sha": "eb4f800",
-            "message": "patch nature portfolio removal",
-            "body": "",
-            "author": "ontogenerator",
-            "date": "2026-10-23",
-            "url": "https://github.com/quest-bih/oddpub/commit/eb4f8006c823ae6bd3a17e26ef90b68a2a320a95",
-            "type": "other",
-            "branch": "main"
-          }
-        ]
-      },
-      {
-        "owner": "giladfeldman",
-        "repo": "escicheck",
-        "url": "https://github.com/giladfeldman/escicheck",
-        "summary": "Summary unavailable.",
-        "commits_since_last": 1,
-        "pushed_at": "2026-10-08T12:30:35Z",
-        "recent_commits": [
-          {
-            "sha": "a12feaf",
-            "message": "sync from escicheckapp@7e5f5d8 (effectcheck v0.7.17) (#46)",
-            "body": "Mirrored from the private escicheckapp repo by scripts/sync-public.sh.\n\nSource commit: 7e5f5d8364916e5c0fce80982efe976b7b60e906\nPackage version: 0.7.17\n\nThis repo is auto-mirrored -- do not hand-edit. Edit effectcheck/ in\nescicheckapp and re-run the sync script.",
-            "author": "Gilad Feldman",
-            "date": "2026-10-08",
-            "url": "https://github.com/giladfeldman/escicheck/commit/a12feafb5becbae29ce6d6360eb221becba51efa",
-            "type": "chore",
-            "branch": "main"
-          }
-        ]
-      },
-      {
-        "owner": "shaheedazaad",
-        "repo": "auto-zcurve",
-        "url": "https://github.com/shaheedazaad/auto-zcurve",
-        "summary": "Summary unavailable.",
-        "commits_since_last": 1,
-        "pushed_at": "2026-11-03T04:28:53Z",
-        "recent_commits": [
-          {
-            "sha": "abd17f9",
-            "message": "Migrate JavaScript test dependencies to pnpm",
-            "body": "",
-            "author": "Shaheed Azaad",
-            "date": "2026-11-03",
-            "url": "https://github.com/shaheedazaad/auto-zcurve/commit/abd17f9829353b127fea0a8b3ad6797b881cf9f5",
-            "type": "test",
-            "branch": "main"
           }
         ]
       }
