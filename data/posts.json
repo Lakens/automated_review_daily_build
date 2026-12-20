@@ -1,5 +1,401 @@
 [
   {
+    "generated_at": "2026-12-20T03:44:30.456710+00:00",
+    "narrative": "",
+    "repos": [
+      {
+        "owner": "scienceverse",
+        "repo": "metacheck",
+        "url": "https://github.com/scienceverse/metacheck",
+        "summary": "Summary unavailable.",
+        "commits_since_last": 25,
+        "pushed_at": "2026-12-19T21:37:12Z",
+        "recent_commits": [
+          {
+            "sha": "b83d2ab",
+            "message": "retractionwatch() uses the newest Retraction Watch: looks once a day in metacheck's online snapshots, then Crossref's file on GitLab (only when it changed), then the Labs API; works without a connection; built-in copy from Crossref's file of 2026-12-18; shared helpers in R/db-online.R; 0.6.0.38",
+            "body": "",
+            "author": "Lakens",
+            "date": "2026-12-19",
+            "url": "https://github.com/scienceverse/metacheck/commit/b83d2abce36d2448137a5138b8b740c1e2e98af5",
+            "type": "other",
+            "branch": "rw_online"
+          },
+          {
+            "sha": "766ff18",
+            "message": "FLoRA() uses the newest FLoRA: looks once a day in metacheck's online snapshots, then FORRT's nightly file, then Zenodo; works without a connection; built-in copy from FORRT's file of 2026-12-19; 0.6.0.37",
+            "body": "- FLoRA() looks for a newer copy at most once a day (option metacheck.flora.check, in days; FALSE never): metacheck's summary in scienceverse/snapshots (databases/flora/flora.csv, on GitHub and then at the EOSC), then FORRT's output/flora.csv summarised here, then the latest Zenodo version; keeps a newer copy in tools::R_user_dir(\"metacheck\", \"data\").\n- Short time limits and no repeats: without a connection, the copy kept last or the built-in one, without an error. A snapshot more than a week old, lacking a needed column, or differing from its checksum is passed over.\n- FLoRA_update() looks at once in the same order. attr \"source\" says where a copy comes from.\n- Built-in FLoRA: 3,101 rows (2,852 before). The ref_replication test now finds the Open Science Collaboration's study reports in alt_identifier_r, where FORRT's file puts them.",
+            "author": "Lakens",
+            "date": "2026-12-19",
+            "url": "https://github.com/scienceverse/metacheck/commit/766ff186a720acf58ade9a8a5ab353d663a5794b",
+            "type": "other",
+            "branch": "flora_online"
+          },
+          {
+            "sha": "c4dd39e",
+            "message": "prospero_snapshot.R build: runs on several cores (METACHECK_BUILD_CORES, default 6), saves parts of 5,000 records so a stopped build resumes, and also writes prospero.parquet",
+            "body": "On one core the build of all 531,763 records took about 8 hours.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+            "author": "Daniel Lakens",
+            "date": "2026-12-19",
+            "url": "https://github.com/scienceverse/metacheck/commit/c4dd39e3d35794b23bd2b87729e7a9b812d3a1f2",
+            "type": "other",
+            "branch": "prospero-build-cores"
+          },
+          {
+            "sha": "accd7d2",
+            "message": "The registry snapshot scripts write their tables as Parquet without holding a whole table in memory: osf_snapshot.R build writes osf/table/ instead of osf.rds, ictrp_snapshot.R build reads each export once into parts/ and writes ictrp.parquet in groups (ictrp.rds and .tsv.gz unless ICTRP_PARQUET_ONLY), ctgov_snapshot.R build also writes ctgov.parquet; 0.6.0.36",
+            "body": "",
+            "author": "Lakens",
+            "date": "2026-12-19",
+            "url": "https://github.com/scienceverse/metacheck/commit/accd7d2dbb1c0163b3fd69866de15f74cc594701",
+            "type": "other",
+            "branch": "snapshot_parquet"
+          },
+          {
+            "sha": "8bc488d",
+            "message": "Merge pull request #900 from scienceverse/dev-ictrp-online",
+            "body": "ictrp_info reads the WHO network's registries from the online snapshots; snapshot records without contact; 0.6.0.33",
+            "author": "Daniel Lakens",
+            "date": "2026-12-19",
+            "url": "https://github.com/scienceverse/metacheck/commit/8bc488dd4bea602ac0d908b9c3294cb816805258",
+            "type": "chore",
+            "branch": "dev"
+          },
+          {
+            "sha": "1ae35d9",
+            "message": "Merge dev (0.6.0.34, #902) into dev-ictrp-online; 0.6.0.35",
+            "body": "",
+            "author": "Lakens",
+            "date": "2026-12-19",
+            "url": "https://github.com/scienceverse/metacheck/commit/1ae35d914622478d982a62e4d604bc866cd315eb",
+            "type": "other",
+            "branch": "dev"
+          },
+          {
+            "sha": "5472e28",
+            "message": "Merge pull request #902 from scienceverse/fix_889_sample_size",
+            "body": "prereg_check: sample_size is a number, the answer is in sample_size_text (#889)",
+            "author": "Daniel Lakens",
+            "date": "2026-12-19",
+            "url": "https://github.com/scienceverse/metacheck/commit/5472e2896a6619c668624a9b302f8b1cf3433371",
+            "type": "chore",
+            "branch": "dev"
+          },
+          {
+            "sha": "26de6f7",
+            "message": "prereg_check: sample_size is a number, the answer is in sample_size_text (#889)",
+            "body": "For OSF and AsPredicted registrations sample_size was the answer as text,\nwhile the other registries give a number, so their tables could not be\ncombined. osf_prereg_extract() and ap_schema() now give sample_size_text\n(the answer as written) and sample_size (a whole number only when the\nwhole answer is one, .prereg_sample_count(), the OSF snapshot's rule).\nThe report shows the answer as written, as before. FAIR_repo's\ntargetSampleSize reads sample_size_text, or sample_size in an older\nresult. ICTRP and PreclinicalTrials.eu keep the first number of their\nanswer as sample_size and get the answer in sample_size_text through the\nfields table. data-raw/osf_snapshot.R uses the package's rule.\nVersion 0.6.0.34.",
+            "author": "Lakens",
+            "date": "2026-12-19",
+            "url": "https://github.com/scienceverse/metacheck/commit/26de6f7557ea004fb8bbd8b85df314cd07d6b5bc",
+            "type": "other",
+            "branch": "dev"
+          },
+          {
+            "sha": "6da1559",
+            "message": "Merge dev (0.6.0.33, #901) into dev-ictrp-online; 0.6.0.34",
+            "body": "",
+            "author": "Lakens",
+            "date": "2026-12-19",
+            "url": "https://github.com/scienceverse/metacheck/commit/6da15599039ec9cd727343d32367d9742b8ecc05",
+            "type": "other",
+            "branch": "dev"
+          },
+          {
+            "sha": "7e7620e",
+            "message": "Merge pull request #901 from scienceverse/fix_rds_missing_package",
+            "body": "data_check reads a table inside an R object, also when its package is not installed (#826, #843)",
+            "author": "Daniel Lakens",
+            "date": "2026-12-19",
+            "url": "https://github.com/scienceverse/metacheck/commit/7e7620ef8a35d9bf3c95dc5aacde6b454db43c3d",
+            "type": "chore",
+            "branch": "dev"
+          },
+          {
+            "sha": "d1a59b1",
+            "message": "data_check reads a table inside an R object, also when its package is not installed (#826, #843)",
+            "body": "An .rds whose object is not a data frame gave no table and no finding;\none of a package that is not installed was passed over without a word,\nand the RO-Crate listed it as read. The object is now gone through with\nR's basic functions only (typeof, attr, attributes, .subset2), which need\nno package: a data frame before a matrix, the file's own object before\none inside another, then the largest. Fitted models are not searched.\ndata_check gives \"Table inside an R object\" or \"File needs an R package\"\n(yellow) and sets not_read_reason, which the crate writes as\nmetacheck:notRead. .RData workspaces are searched the same way.\nFAIR_repo no longer stops on such files. Version 0.6.0.33.",
+            "author": "Lakens",
+            "date": "2026-12-19",
+            "url": "https://github.com/scienceverse/metacheck/commit/d1a59b190eadfddd32574151fbae2ae3e6262d44",
+            "type": "other",
+            "branch": "dev"
+          },
+          {
+            "sha": "4411bec",
+            "message": "Merge dev into dev-ictrp-online; the online lookup keeps the OSF reader's file_columns and file limit in the shared helpers (.prereg_snapshot_part); 0.6.0.33",
+            "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+            "author": "Daniel Lakens",
+            "date": "2026-12-19",
+            "url": "https://github.com/scienceverse/metacheck/commit/4411beca69eeb430d84470853468b639c1bfa413",
+            "type": "other",
+            "branch": "dev"
+          },
+          {
+            "sha": "3e789dd",
+            "message": "ictrp_snapshot.R: gaps step (the days no stored export covers), and build also writes ictrp.parquet for the snapshots' publish.R",
+            "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+            "author": "Daniel Lakens",
+            "date": "2026-12-19",
+            "url": "https://github.com/scienceverse/metacheck/commit/3e789dd8179334053e2682d53177b642d804a447",
+            "type": "other",
+            "branch": "dev"
+          },
+          {
+            "sha": "698349c",
+            "message": "Merge pull request #898 from scienceverse/osf_snapshot_reader",
+            "body": "prereg_check reads OSF registrations from the online snapshot before asking the OSF (0.6.0.32)",
+            "author": "Daniel Lakens",
+            "date": "2026-12-19",
+            "url": "https://github.com/scienceverse/metacheck/commit/698349ce767a50e214ba5a3c2e068741225c1a03",
+            "type": "chore",
+            "branch": "dev"
+          },
+          {
+            "sha": "7c5d562",
+            "message": "ictrp_info reads only the date of a date field followed by a long note (strptime stopped on it)",
+            "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+            "author": "Daniel Lakens",
+            "date": "2026-12-19",
+            "url": "https://github.com/scienceverse/metacheck/commit/7c5d562e790779e254f78dc8d6e1988928ae4cb3",
+            "type": "other",
+            "branch": "dev"
+          },
+          {
+            "sha": "d4fd9a7",
+            "message": "prereg_check reads an OSF registration and its template from the online snapshot of all public OSF registrations before asking the OSF; at most 200 snapshot files are kept in memory (options(metacheck.snapshot.files)); data-raw/osf_snapshot.R makes the snapshot; 0.6.0.32",
+            "body": "",
+            "author": "Lakens",
+            "date": "2026-12-19",
+            "url": "https://github.com/scienceverse/metacheck/commit/d4fd9a747635f79c457ff7d3acd9dcb73471a06a",
+            "type": "other",
+            "branch": "dev"
+          },
+          {
+            "sha": "5058434",
+            "message": "Records found in the online snapshots have every column of the reader, empty where the file lacks it (the snapshots hold no contact)",
+            "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+            "author": "Daniel Lakens",
+            "date": "2026-12-19",
+            "url": "https://github.com/scienceverse/metacheck/commit/5058434c493d36b0def2538ba351f8db66942e16",
+            "type": "other",
+            "branch": "dev"
+          },
+          {
+            "sha": "2bf79b7",
+            "message": "ictrp_info() reads the WHO network's registries from the online snapshots when there is no local ICTRP snapshot (a file per number prefix of each registry, secondary ids through the crosswalk); 0.6.0.31",
+            "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+            "author": "Daniel Lakens",
+            "date": "2026-12-19",
+            "url": "https://github.com/scienceverse/metacheck/commit/2bf79b78d83b5b1e34796eee0b8d34b20ea746af",
+            "type": "other",
+            "branch": "dev"
+          },
+          {
+            "sha": "0d26627",
+            "message": "Merge pull request #693 from LukasWallrich/fix/ref-accuracy-doi-url",
+            "body": "ref_accuracy: checks references without a DOI and flags fewer correct references (0.4.4.26)",
+            "author": "Daniel Lakens",
+            "date": "2026-12-19",
+            "url": "https://github.com/scienceverse/metacheck/commit/0d26627e3d0535261f227e861d16586aed47a9a5",
+            "type": "fix",
+            "branch": "dev"
+          },
+          {
+            "sha": "817cfa6",
+            "message": "Merge dev (0.6.0.30) into ref_accuracy (#693); 0.6.0.31",
+            "body": "",
+            "author": "Lakens",
+            "date": "2026-12-19",
+            "url": "https://github.com/scienceverse/metacheck/commit/817cfa685033d2e2d9ee9cfdd9bdf3b637350861",
+            "type": "other",
+            "branch": "dev"
+          },
+          {
+            "sha": "7ee0f28",
+            "message": "Merge dev into ref_accuracy (#693); ref_accuracy treats bibr 12 papers like any other, gives a note for differences that come from the record, and no longer flags NLM contractions, journal codes, initials or 'Jr.' with a record's surname, DataCite names with the surname first, and page ranges in record titles; the other reference checks say how many references have no DOI (#716)",
+            "body": "",
+            "author": "Lakens",
+            "date": "2026-12-19",
+            "url": "https://github.com/scienceverse/metacheck/commit/7ee0f28726063852d1de8ccd19188bd34f1ba25b",
+            "type": "chore",
+            "branch": "dev"
+          },
+          {
+            "sha": "cad1c95",
+            "message": "Merge pull request #897 from scienceverse/fix_preprint_crashes",
+            "body": "Checks of deposits with thousands of files finish within the server's time limit (#839, #890, #828)",
+            "author": "Daniel Lakens",
+            "date": "2026-12-19",
+            "url": "https://github.com/scienceverse/metacheck/commit/cad1c955369b95f153279750b928b05e5ed322cf",
+            "type": "fix",
+            "branch": "dev"
+          },
+          {
+            "sha": "efa96a2",
+            "message": "Change log: merge of dev, final measurements",
+            "body": "",
+            "author": "Lakens",
+            "date": "2026-12-19",
+            "url": "https://github.com/scienceverse/metacheck/commit/efa96a2d95e99d5497e724134005b2d1167bceab",
+            "type": "other",
+            "branch": "dev"
+          },
+          {
+            "sha": "645d80d",
+            "message": "Merge dev (0.6.0.29) into fix_preprint_crashes; 0.6.0.30",
+            "body": "",
+            "author": "Lakens",
+            "date": "2026-12-19",
+            "url": "https://github.com/scienceverse/metacheck/commit/645d80dafd010cb55b6f7d569431e3bcad31a443",
+            "type": "fix",
+            "branch": "dev"
+          },
+          {
+            "sha": "ddf0acb",
+            "message": "Checks of deposits with thousands of files finish within the server's time limit (#839, #890, #828): download budget and unpacked bytes no longer counted anew per call, statement reader and name search of codebook_check and scale_check made fast with identical results, time limits for downloading and reading, archive for more than 500 wanted files (0.6.0.30)",
+            "body": "",
+            "author": "Lakens",
+            "date": "2026-12-19",
+            "url": "https://github.com/scienceverse/metacheck/commit/ddf0acb13411523aa47cd162a2973af2c3577001",
+            "type": "other",
+            "branch": "dev"
+          }
+        ]
+      },
+      {
+        "owner": "Davidvandijcke",
+        "repo": "coarse",
+        "url": "https://github.com/Davidvandijcke/coarse",
+        "summary": "Summary unavailable.",
+        "commits_since_last": 9,
+        "pushed_at": "2026-11-23T21:23:38Z",
+        "recent_commits": [
+          {
+            "sha": "4f3b2f8",
+            "message": "docs(agent): record the in-sample limit and the unused benchmark material",
+            "body": "The caveats understated the within-arm spread: counting the reconstructed\nround-1-only arm, nine psi swarm runs span 3 to 9 of 16, which is wider than\nevery between-arm gap in the tables, most of which are single runs. Two of\nthose runs tie the single-prompt baseline, so no swarm average is quotable.\n\nAlso records what a wider measurement already has to work with. Four of the\nfive papers in data/refine_examples carry two independent reference reviews\nand only psi is staged in evals/papers, so the whole cross-reference\nexperiment ran on the paper the role prompts were written against. The union\nof two reviewers' lists relaxes the limit that bound that experiment, and\ntheir intersection gives the inter-referee agreement this has never measured.",
+            "author": "Davidvandijcke",
+            "date": "2026-11-23",
+            "url": "https://github.com/Davidvandijcke/coarse/commit/4f3b2f850092d3d333b352c45ff16065c33c85f4",
+            "type": "other",
+            "branch": "feat/agentic-review-harness"
+          },
+          {
+            "sha": "ce9f982",
+            "message": "docs(agent): trace all six round-2 findings, note judge inconsistency",
+            "body": "Each of the six findings the cross-reference round produced is now\ntraced to the comment it became and that comment's adjudication, rather\nthan inferred from the good-claim delta. Four are supported and\nsubstantive, which is what the earlier text asserted; it is now checked.\n\nAlso records that the judge returns opposite verdicts on the same defect\nwithin one arm: run 21's arm A raises the Claims 5/6 conditioning-event\ndefect in two differently worded comments and the judge calls one\nsupported and substantive, the other unsupported and not substantive,\nthe second because it objects to the chosen counterexample rather than\nto the defect. That is part of why a single run's bad count is noisy.",
+            "author": "Davidvandijcke",
+            "date": "2026-11-23",
+            "url": "https://github.com/Davidvandijcke/coarse/commit/ce9f982a77fbc94329c83d22e4e02667ea67c463",
+            "type": "other",
+            "branch": "feat/agentic-review-harness"
+          },
+          {
+            "sha": "74bcd85",
+            "message": "docs(agent): correct the cross-reference verdict to unresolved",
+            "body": "The previous commit reported the paired A/B as settled against the\nround. That overstated it, and in the one direction the preregistration\nforbids: a result in the \"otherwise\" branch is not a win for either\nside, and the noise-floor argument cuts both ways, since four pairs\ncannot establish an absence either.\n\nTwo things the earlier write-up left out. The round's output is mostly\nsound: six confirmed findings across four pairs, four of which became\nsupported-and-substantive claims, with d_good non-negative in every pair\nand positive in three. And only one of those four was a reference item,\nso recall against a fixed 16-item list scores the round near zero by\nconstruction. That metric, not the thresholds, is what binds here.\n\nRun 23's d_bad of +2 is also not cleanly the round's: the editor dropped\none round-1 bad claim and created another by splitting a comment, and of\nthe round's own two, one is a real constant mismatch that the editor\nwrote up as a typo and the judge then called cosmetic. Traces both.\n\nThe rule still says keep rounds=2 off, and it stays off. The claim that\nit was measured worthless is withdrawn.",
+            "author": "Davidvandijcke",
+            "date": "2026-11-23",
+            "url": "https://github.com/Davidvandijcke/coarse/commit/74bcd85ce75a62015e23bab149598b89e69bf526",
+            "type": "other",
+            "branch": "feat/agentic-review-harness"
+          },
+          {
+            "sha": "6d26625",
+            "message": "docs(agent): the paired cross-reference A/B settles against the round",
+            "body": "Four matched pairs on psi. Mean d_recall +0.50 against a ship threshold\nof +1.0, mean d_bad +0.25 against a threshold of 0, so the preregistered\nverdict is leave as is: rounds=2 implemented, rounds=1 default, off.\n\nThe means are not the interesting part. Run 22's second round produced\nno findings, so both arms handed the editor the identical four findings\nand both produced four comments and eight adjudicated claims, and recall\nstill differed by one. That is the noise floor of this measurement, and\nit is the same size as the round's only gain. That gain is real and\ntraceable: run 21's round-2 finding about Proposition 3's step count\ndepending on the variance estimate becomes arm B's comment 11 and\nmatches reference finding O1b, and arm A has no comment on that defect.\nAcross four pairs the round produced six extra confirmed findings and\nbought one reference match, while run 23's four extra findings matched\nnothing and added two claims that were not supported-and-substantive.\n\nRemoving the planner variance did not reveal a signal underneath it.",
+            "author": "Davidvandijcke",
+            "date": "2026-11-23",
+            "url": "https://github.com/Davidvandijcke/coarse/commit/6d26625d92dc3f88910005a76a206485c40ab1fd",
+            "type": "other",
+            "branch": "feat/agentic-review-harness"
+          },
+          {
+            "sha": "bf5c9d4",
+            "message": "docs(agent): record the rewriting inconsistency, retire stale caveats",
+            "body": "The agent editor applies a refuter's corrected_claim while the pipeline\ngate behind --refute deliberately does not, because applying it was\nmeasured to be the source of that stage's apparent precision gain. A\nrefuter in the agent path can therefore still author review prose. Left\nalone rather than changed mid-experiment, and recorded so it is resolved\nbefore agent mode is offered to anyone.\n\nAlso drops two caveats about the macro-issue gate and its\ndeletion-narrowing, which were removed on the comments-only decision.",
+            "author": "Davidvandijcke",
+            "date": "2026-11-23",
+            "url": "https://github.com/Davidvandijcke/coarse/commit/bf5c9d49e763538e987d11fc61d7c217b3b18899",
+            "type": "other",
+            "branch": "feat/agentic-review-harness"
+          },
+          {
+            "sha": "4b5b2f3",
+            "message": "feat(evals): reconstruct the paired round-1 arm from a kept workspace",
+            "body": "Rebuilds arm A by running the same _assemble over the round-1 confirmed\nfindings and their stored verdicts, in a fresh workspace holding only\nthose findings and no board. Nothing is re-rolled: no planner, no\ninvestigator, no refuter. The one new call per run is the editor.\n\nA cross-reference finding's target id ends in x, which is how the second\nround's output is excluded, and each candidate's full verdict is on disk\nincluding corrected_claim and severity_after_review, the two fields the\neditor prompt reads. So both arms share one plan, one first pass and one\nset of round-1 verdicts, which is what the paired design requires.\n\nRefuses to write anything unless the editor really ran. _assemble falls\nback to a deterministic ledger render when the editor fails, which is\nright in production and wrong here: a first attempt 401'd on every call\nand wrote four arm-A reviews that were ledger dumps, which would have\nbeen scored against arm B's edited reviews as if the pair were matched\non the editor. Those were discarded.",
+            "author": "Davidvandijcke",
+            "date": "2026-11-23",
+            "url": "https://github.com/Davidvandijcke/coarse/commit/4b5b2f35655850744aa1305b465abbb2beb9f9e3",
+            "type": "feat",
+            "branch": "feat/agentic-review-harness"
+          },
+          {
+            "sha": "9d7832d",
+            "message": "fix(evals): wire emit_round1_review so a paired run emits arm A",
+            "body": "The four paired runs exited 0 and produced no arm A. run_arm.py set\nrounds=2 and then looked for workspace/review_round1.json, which\nrun_agentic_review writes only when emit_round1_review=True. The save\nside was guarded by is_file(), so the pairing was skipped in silence.\nThe orchestrator test for the flag passed throughout; nothing asserted\nthat the harness sets it.\n\nWires the flag, adds a test that pins it, and records the deviation in\nthe preregistration before any scoring runs. Arm A is reconstructed from\nthe kept workspaces rather than re-running: the findings and the full\nrefutation verdicts, including the two fields the editor prompt reads,\nwere all written to disk before the second round began, and a\ncross-reference finding carries an x in its target id so the rounds\nseparate exactly. Thresholds unchanged.",
+            "author": "Davidvandijcke",
+            "date": "2026-11-23",
+            "url": "https://github.com/Davidvandijcke/coarse/commit/9d7832d0be04589e5998a8e6f904019326afee58",
+            "type": "fix",
+            "branch": "feat/agentic-review-harness"
+          },
+          {
+            "sha": "9487f81",
+            "message": "feat(evals): add the preregistered analysis for the cross-reference A/B",
+            "body": "analyze_xref.py pairs each agent_swarm_xref run with its agent_swarm_r1 twin\nand applies the decision rule in PREREGISTRATION_xref.md: per-run differences\nin recall and in bad claims, their means, and which of ship / delete / leave\nthe thresholds select. The thresholds are module constants so that changing\none after the runs shows up in a diff.\n\nBad claims are counted as supported-AND-substantive failures rather than\nsupported alone, because an is-this-supported test is satisfiable by hedging\nand has already misled this branch once.",
+            "author": "David Van Dijcke",
+            "date": "2026-11-23",
+            "url": "https://github.com/Davidvandijcke/coarse/commit/9487f8164f5d959ed530d6e63857df130cf9486d",
+            "type": "feat",
+            "branch": "feat/agentic-review-harness"
+          },
+          {
+            "sha": "8e0ba79",
+            "message": "feat(evals): make the cross-reference A/B paired, and preregister its analysis",
+            "body": "The first A/B compared independent runs, and the dominant noise source is the\nplanner: it emits different investigation targets every run and recall follows\nthe targets. Five baseline runs spanned 3 to 7 of 16 findings, so an unpaired\ncomparison spends most of its power on that variance -- which is why two runs\ncould not separate an effect from noise.\n\nThe cross-reference round is an increment on the first pass, so one run can\nemit both arms. run_agentic_review now refutes round 1, assembles the review\nthe first pass alone would have produced, then runs the second round, refutes\nonly its new findings, and assembles the full review. Both arms share one\nplan, one first pass and one set of round-1 verdicts; a round-1 finding is\nrefuted once and its verdict reused. The pairing costs one extra editor call,\nand a test asserts there is one refuter per candidate rather than one per\ncandidate per arm.\n\nevals/PREREGISTRATION_xref.md states the design, the metrics, and the decision\nrule for shipping, deleting or leaving the round as it is, before the runs it\nanalyses. Three measurements in this branch have already been withdrawn, twice\nbecause the analysis was chosen after the numbers were visible.\n\nAlso refactors the refute and assemble steps out of run_agentic_review so both\narms go through identical code.",
+            "author": "David Van Dijcke",
+            "date": "2026-11-23",
+            "url": "https://github.com/Davidvandijcke/coarse/commit/8e0ba79b393cbfa5391efe889f4ec86114205735",
+            "type": "feat",
+            "branch": "feat/agentic-review-harness"
+          }
+        ]
+      },
+      {
+        "owner": "cjvanlissa",
+        "repo": "worcs",
+        "url": "https://github.com/cjvanlissa/worcs",
+        "summary": "Summary unavailable.",
+        "commits_since_last": 2,
+        "pushed_at": "2026-12-05T15:54:47Z",
+        "recent_commits": [
+          {
+            "sha": "6e0cc41",
+            "message": "Deploying to gh-pages from @ cjvanlissa/worcs@800069bdb3942b179d4bbe21826c6d677b25670b \ud83d\ude80",
+            "body": "",
+            "author": "cjvanlissa",
+            "date": "2026-12-05",
+            "url": "https://github.com/cjvanlissa/worcs/commit/6e0cc4130e22f24bf3a8cffc876219e14e860241",
+            "type": "other",
+            "branch": "gh-pages"
+          },
+          {
+            "sha": "800069b",
+            "message": "trying to fix git_remote_connect bug",
+            "body": "",
+            "author": "cjvanlissa",
+            "date": "2026-12-05",
+            "url": "https://github.com/cjvanlissa/worcs/commit/800069bdb3942b179d4bbe21826c6d677b25670b",
+            "type": "fix",
+            "branch": "master"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "generated_at": "2026-12-19T21:03:13.322240+00:00",
     "narrative": "",
     "repos": [
@@ -30668,512 +31064,6 @@
             "url": "https://github.com/marton-balazs-kovacs/tenzing/commit/71165636d127f1f7ce22276af54d4207751f018b",
             "type": "fix",
             "branch": "master"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "generated_at": "2026-11-09T15:16:54.435124+00:00",
-    "narrative": "",
-    "repos": [
-      {
-        "owner": "scienceverse",
-        "repo": "metacheck",
-        "url": "https://github.com/scienceverse/metacheck",
-        "summary": "Summary unavailable.",
-        "commits_since_last": 30,
-        "pushed_at": "2026-11-09T13:33:16Z",
-        "recent_commits": [
-          {
-            "sha": "b7852fc",
-            "message": "Merge pull request #624 from scienceverse/dev",
-            "body": "Merge dev into main: 0.4.3.23",
-            "author": "Daniel Lakens",
-            "date": "2026-11-09",
-            "url": "https://github.com/scienceverse/metacheck/commit/b7852fc190c4f4fd37df5da0899d857a3577cc42",
-            "type": "chore",
-            "branch": "main"
-          },
-          {
-            "sha": "4e54816",
-            "message": "Merge main into dev",
-            "body": "",
-            "author": "Lakens",
-            "date": "2026-11-09",
-            "url": "https://github.com/scienceverse/metacheck/commit/4e54816588dd3da80d4466c5b252a972a68ffa8c",
-            "type": "other",
-            "branch": "dev"
-          },
-          {
-            "sha": "7f818ff",
-            "message": "Merge pull request #623 from scienceverse/rbox_private",
-            "body": "repo_check: advise on private ResearchBox boxes (#621)",
-            "author": "Daniel Lakens",
-            "date": "2026-11-09",
-            "url": "https://github.com/scienceverse/metacheck/commit/7f818ff8daf1a267269bb99e0e37d56fa3ecf63f",
-            "type": "chore",
-            "branch": "dev"
-          },
-          {
-            "sha": "25fddf8",
-            "message": "repo_check: advise on private ResearchBox boxes (#621); version 0.4.3.23",
-            "body": "- A box linked without its passcode that ResearchBox does not show (\"does not\n  exist or is not public\", or the web page's captcha) stays a repository that\n  could not be checked, and the authors are told that readers cannot open it:\n  make the box public, or link its full peer-review link.\n- A box read through its peer-review link is named as private unless\n  ResearchBox says it is public (without a key the status is unknown, and the\n  passcode shows the link is meant for peer review); it is counted in\n  repo_view_only, with private OSF projects, and the light is yellow.\n- .rbox_box_meta() gives a box's licence and status from the one box_meta\n  request repo_check already made for the licence; .rbox_license() uses it.\n- The heading \"Private projects checked through a view-only link\" is now\n  \"Private repositories checked through a view-only or peer-review link\".",
-            "author": "Lakens",
-            "date": "2026-11-09",
-            "url": "https://github.com/scienceverse/metacheck/commit/25fddf80dfa69ddf103306292127eee9f5712346",
-            "type": "chore",
-            "branch": "dev"
-          },
-          {
-            "sha": "fc13da2",
-            "message": "Merge pull request #622 from scienceverse/unreadable_scripts",
-            "body": "Do not report an unreadable script as reproducible (#620)",
-            "author": "Daniel Lakens",
-            "date": "2026-11-09",
-            "url": "https://github.com/scienceverse/metacheck/commit/fc13da2177d11afc900136c38be2fd29e534d9f9",
-            "type": "chore",
-            "branch": "dev"
-          },
-          {
-            "sha": "192fac8",
-            "message": "Docker install test: a failed GitHub install of a CRAN package now installs from CRAN (#598)",
-            "body": "",
-            "author": "Lakens",
-            "date": "2026-11-09",
-            "url": "https://github.com/scienceverse/metacheck/commit/192fac825a3a8395fa5f2d33dbb33198ca1b7b6b",
-            "type": "docs",
-            "branch": "dev"
-          },
-          {
-            "sha": "66f1eb5",
-            "message": "Do not report an unreadable script as reproducible (#620); 0.4.3.22",
-            "body": "- reproducibility_check: a script whose read fails has the outcome\n  not_read: it is not run, the light is yellow, and error_message and\n  the report say why, naming a package metacheck reads scripts with\n  that is installed but cannot be loaded. An empty file is \"empty\",\n  not run or counted. R and Python.\n- code_read() reads valid UTF-8 without readr's guess (stringi); a\n  failed guess falls back to Latin-1. Same lines on 9,047 code files.\n- .pkg_problem() tells \"not installed\" from \"installed but cannot be\n  loaded\"; module_run() uses it.",
-            "author": "Lakens",
-            "date": "2026-11-09",
-            "url": "https://github.com/scienceverse/metacheck/commit/66f1eb513506bdf23767c5c1d93d5ec0311a8294",
-            "type": "chore",
-            "branch": "dev"
-          },
-          {
-            "sha": "454263d",
-            "message": "Merge pull request #619 from scienceverse/repro_small_fixes",
-            "body": "reproducibility_check: four fixes from the BES run (#591, #594, #595, #598)",
-            "author": "Daniel Lakens",
-            "date": "2026-11-08",
-            "url": "https://github.com/scienceverse/metacheck/commit/454263d5cb07effa925295186b9a18797609a8aa",
-            "type": "chore",
-            "branch": "dev"
-          },
-          {
-            "sha": "c5d0e2c",
-            "message": "Docs: the checklist's yellow result is \"to check\" in report() and report_type() too (follows #618)",
-            "body": "",
-            "author": "Lakens",
-            "date": "2026-11-08",
-            "url": "https://github.com/scienceverse/metacheck/commit/c5d0e2ca1217fd0e6ab3c096bea4c7afa499037e",
-            "type": "other",
-            "branch": "dev"
-          },
-          {
-            "sha": "0b9b57b",
-            "message": "Merge dev into repro_small_fixes; version 0.4.3.21",
-            "body": "",
-            "author": "Lakens",
-            "date": "2026-11-08",
-            "url": "https://github.com/scienceverse/metacheck/commit/0b9b57b0e3b7194d8ce82cd43f54555d316abb7e",
-            "type": "chore",
-            "branch": "dev"
-          },
-          {
-            "sha": "6e896db",
-            "message": "Merge pull request #618 from scienceverse/checklist_to_check",
-            "body": "Checklist report: yellow is \"To check\" instead of \"To improve\"",
-            "author": "Daniel Lakens",
-            "date": "2026-11-08",
-            "url": "https://github.com/scienceverse/metacheck/commit/6e896dbd684e388f55ce61769561a89edca87996",
-            "type": "chore",
-            "branch": "dev"
-          },
-          {
-            "sha": "f6da398",
-            "message": "reproducibility_check: four fixes from the BES run (#591, #594, #595, #598)",
-            "body": "- #598: install addresses (install_github(), install.packages(\"http...\")) are\n  read from the code without its comments: a commented-out address for\n  embryogrowth, which no longer answers, was used instead of CRAN. When an\n  install from GitHub or a web address fails and the package is on CRAN or\n  Bioconductor, it is installed from there, with a note in version_note; a\n  failed download says \"could not download <address>: ...\". Both install\n  paths (with and without Docker).\n- #594: a lib.loc with an absolute path (a folder on the authors' computer)\n  is removed from library(), require(), requireNamespace() and\n  loadNamespace(); $modifications records lib_loc_removed. A relative lib.loc\n  stays.\n- #591: a folder a script's write stopped on is made in the sandbox and the\n  script runs once more, in the same loop as files placed from the deposit\n  (R and Python). Only messages of a write count, not a missing input.\n  $modifications records folder_made; the report says so.\n- #595: the help says pip install --prefix in Docker, --target with\n  sandbox = \"process\".\n\nTests: unit tests from the real cases; a run test with a lib.loc script and a\nwrite into a folder built in a function; the fallback in both install paths\nwas run on a local computer. The existing test of a failed GitHub install\nkeeps checking its point, with the package not on CRAN there.\nVersion 0.4.3.21 (after #618, 0.4.3.20).",
-            "author": "Lakens",
-            "date": "2026-11-08",
-            "url": "https://github.com/scienceverse/metacheck/commit/f6da398e9c6e50573b3c076cf2d2dd8a1ac5aee9",
-            "type": "chore",
-            "branch": "dev"
-          },
-          {
-            "sha": "00c7178",
-            "message": "Checklist report: yellow is \"To check\" instead of \"To improve\"",
-            "body": "",
-            "author": "Lakens",
-            "date": "2026-11-08",
-            "url": "https://github.com/scienceverse/metacheck/commit/00c7178b6022af8c799fec14689806c58ea06e1f",
-            "type": "other",
-            "branch": "checklist_to_check"
-          },
-          {
-            "sha": "f05d8d8",
-            "message": "Merge pull request #616 from scienceverse/repro_error_message",
-            "body": "reproducibility_check: each script's error message in the result table (#615)",
-            "author": "Daniel Lakens",
-            "date": "2026-11-08",
-            "url": "https://github.com/scienceverse/metacheck/commit/f05d8d82e0667ed64c14969aea7d9f0cdb207dfc",
-            "type": "fix",
-            "branch": "checklist_to_check"
-          },
-          {
-            "sha": "f96db04",
-            "message": "reproducibility_check: each script's error message in the result table (#615)",
-            "body": "New column error_message in the R and the Python table: for a script that\ndid not run through, its error, at most 300 characters: the error line of the\noutput as the report shows it (which names a missing package), with the\naddress asked for when an internet failure's line names none, or the time\nlimit; else the last line of the output. NA for a script that ran through.\nNew .repro_error_message(), next to .repro_failure_reason().\n\nThe code that reads this table uses its columns by name, so a new column\nchanges nothing there. Tests: a unit test with 6b437_v1's message and each\nkind of failure; the R and Python failing-script module tests (full mode).\nVersion 0.4.3.19.",
-            "author": "Lakens",
-            "date": "2026-11-08",
-            "url": "https://github.com/scienceverse/metacheck/commit/f96db045da9605bf137d25fdb583143fe3457c3f",
-            "type": "fix",
-            "branch": "checklist_to_check"
-          },
-          {
-            "sha": "0e5e456",
-            "message": "Merge pull request #614 from scienceverse/dev",
-            "body": "Merge dev into main: 0.4.3.18",
-            "author": "Daniel Lakens",
-            "date": "2026-11-08",
-            "url": "https://github.com/scienceverse/metacheck/commit/0e5e4562fa0ad54876e41c46a9c19f342c0ad417",
-            "type": "chore",
-            "branch": "dev"
-          },
-          {
-            "sha": "8867117",
-            "message": "Merge pull request #613 from scienceverse/ethics_no_participants",
-            "body": "ethics_check: a paper that states no human participants took part needs no ethics statement",
-            "author": "Daniel Lakens",
-            "date": "2026-11-08",
-            "url": "https://github.com/scienceverse/metacheck/commit/886711789b22d75abafd7f1041df5c37e635d5d6",
-            "type": "chore",
-            "branch": "checklist_to_check"
-          },
-          {
-            "sha": "16d9777",
-            "message": "ethics_check: a paper that states no human participants took part needs no ethics statement",
-            "body": "dq96z_v2: \"... collaborators in the projects, not as subjects recruited for a\nstudy.\" counted as recruiting participants (\"subjects recruited\"), and the\nlight was red. New .detect_no_participants(): \"no human/animal subjects were\ninvolved/used\", \"did not involve/include (any) human/animal subjects\",\n\"no animals nor human participants were involved\", \"not as subjects\". It\noverrides .detect_live_data(); the report quotes it; new summary column\nstates_no_participants.\n\nA negation near a participant phrase alone was measured and rejected: in 17\ncollections (13,706 papers) it would have changed 18 verdicts, 6 wrongly.\nThe statement as built matched 15 statements there, all right, and in the 85\nPsyArXiv reports only dq96z_v2's. Tests with these sentences and with the\nnegated ones that report studies with participants.\nVersion 0.4.3.18.",
-            "author": "Lakens",
-            "date": "2026-11-08",
-            "url": "https://github.com/scienceverse/metacheck/commit/16d97773a6d5784a8af2e4440d247008047f3398",
-            "type": "chore",
-            "branch": "checklist_to_check"
-          },
-          {
-            "sha": "c04a7c8",
-            "message": "Merge pull request #612 from scienceverse/data_check_keys",
-            "body": "data_check warns about keys in a repository; module_run() removes keys from every result (#607)",
-            "author": "Daniel Lakens",
-            "date": "2026-11-08",
-            "url": "https://github.com/scienceverse/metacheck/commit/c04a7c8444e165a94a017cd46e727e922ad8a4b9",
-            "type": "chore",
-            "branch": "checklist_to_check"
-          },
-          {
-            "sha": "7d5c33f",
-            "message": "Merge dev into data_check_keys; version 0.4.3.17",
-            "body": "",
-            "author": "Lakens",
-            "date": "2026-11-08",
-            "url": "https://github.com/scienceverse/metacheck/commit/7d5c33fb519a3255e12e44b4c86defa133a14d64",
-            "type": "chore",
-            "branch": "checklist_to_check"
-          },
-          {
-            "sha": "64abad2",
-            "message": "Merge pull request #608 from scienceverse/p_exact_threshold_set",
-            "body": "stat_p_exact: the report says where its threshold words can be wrong (#604)",
-            "author": "Daniel Lakens",
-            "date": "2026-11-08",
-            "url": "https://github.com/scienceverse/metacheck/commit/64abad2ccf2fc5c7c142b0578f4e3ccf9265ef99",
-            "type": "chore",
-            "branch": "checklist_to_check"
-          },
-          {
-            "sha": "073d3a6",
-            "message": "Merge dev into p_exact_threshold_set; version 0.4.3.16",
-            "body": "",
-            "author": "Lakens",
-            "date": "2026-11-08",
-            "url": "https://github.com/scienceverse/metacheck/commit/073d3a636d19d1663e1bb1ea05ee87d7578aad5d",
-            "type": "chore",
-            "branch": "checklist_to_check"
-          },
-          {
-            "sha": "f9a8556",
-            "message": "Merge pull request #611 from scienceverse/osf_view_only",
-            "body": "repo_check: a private OSF project read through a view-only link is named once, with advice to make it public",
-            "author": "Daniel Lakens",
-            "date": "2026-11-08",
-            "url": "https://github.com/scienceverse/metacheck/commit/f9a855699071cb87b02d85877c3620398c515a89",
-            "type": "chore",
-            "branch": "checklist_to_check"
-          },
-          {
-            "sha": "32649cd",
-            "message": "Merge dev into osf_view_only; version 0.4.3.15",
-            "body": "",
-            "author": "Lakens",
-            "date": "2026-11-08",
-            "url": "https://github.com/scienceverse/metacheck/commit/32649cdf7ed9474edac84b1127ddcd60a6d43119",
-            "type": "chore",
-            "branch": "checklist_to_check"
-          },
-          {
-            "sha": "ff1be92",
-            "message": "Merge pull request #609 from scienceverse/regcheck_security",
-            "body": "Local RegCheck server: Python packages without known security faults (62 Dependabot alerts)",
-            "author": "Daniel Lakens",
-            "date": "2026-11-08",
-            "url": "https://github.com/scienceverse/metacheck/commit/ff1be92385d62df696d4ad1e5c1325bb1b497a72",
-            "type": "chore",
-            "branch": "checklist_to_check"
-          },
-          {
-            "sha": "e4cdeae",
-            "message": "data_check warns about keys in a repository; module_run() removes keys from every result (#607)",
-            "body": "A PsyArXiv preprint's OSF project (6qf9p_v3) held an OpenRouter key in the\nsurvey flow of two Qualtrics surveys, as embedded data, which the export also\nwrote into every response. Metacheck did not warn, and copied the key into its\nsaved result, which GitHub refused to store.\n\n- R/keys.R: betterleaks' rules of high and medium confidence (427, all\n  readable by R with perl = TRUE), with their filters: minimum entropy,\n  patterns a key must or must not match, texts, the general placeholders, and\n  path conditions. Each rule is tried only near its keywords; keywords are\n  found in the unique pieces of a text; encoded data (1,000+ base64\n  characters) is masked. Keys are numbered, never returned; only their first\n  characters are shown.\n- data_check: every downloaded file the authors wrote is searched whole (with\n  code_check's downloads, and a local folder's hidden files such as .env); of\n  a tabular data file the column names and first 3 rows of the table as read.\n  A key turns the light red; the report gives files, lines or rows, type and\n  beginning, and how to revoke it; summary column key_n, result table keys.\n- module_run(): any key in a module's result is replaced by \"[key removed]\".\n- data-raw/key_patterns.R collects the rules (RcppTOML, its literal strings\n  unescaped; checked against Python's tomllib for all 474 rules) into\n  inst/databases/key_patterns.Rds; betterleaks' MIT notice in inst/COPYRIGHTS.\n\nTested with random fake keys of 12 types, on 6qf9p_v3 itself (1 key in 4\nfiles), and on 400 repositories of an earlier corpus run (no find from text\nthat is not a key, after two fixes the run showed).\nVersion 0.4.3.17.",
-            "author": "Lakens",
-            "date": "2026-11-08",
-            "url": "https://github.com/scienceverse/metacheck/commit/e4cdeaed0326cc193ec7a47b485e7441b4eb1694",
-            "type": "other",
-            "branch": "checklist_to_check"
-          },
-          {
-            "sha": "591e0c4",
-            "message": "repo_check: a private OSF project read through a view-only link is named once, with advice to make it public",
-            "body": "8dn4g_v1 linked osf.io/j9sdn plainly and with a view-only key. The files were\nread through the key, but the plain link was reported as \"could not check ...\n(private)\" and counted as a second repository, and prereg_check called the\nview-only link an inaccessible registration.\n\n- repo_check: a node read through a view-only link with public = FALSE is a\n  private project; the plain link to it is left out. The summary and report\n  say \"The OSF project ... is private. Metacheck examined the files through\n  the view_only link. As the preprint is public, and the OSF Files are\n  accessible to anyone, consider making the OSF project public.\" (the user's\n  wording); the light is yellow. New summary column repo_view_only and\n  result table view_only.\n- osf_type(): the view-only key goes at the end of the address\n  (.../guids/<id>/?resolve=false&view_only=<key>); pasted into the middle, the\n  OSF did not answer.\n\nChecked live on 8dn4g_v1's links; tests with osf_info() replaced (both links,\nthe view-only link alone, a public project) and for the address. The three\ntests comparing the whole summary table have the new column.\nVersion 0.4.3.15.",
-            "author": "Lakens",
-            "date": "2026-11-08",
-            "url": "https://github.com/scienceverse/metacheck/commit/591e0c422906331dea44bb8dde38fe7e364c03d2",
-            "type": "other",
-            "branch": "checklist_to_check"
-          },
-          {
-            "sha": "95a9019",
-            "message": "Merge dev into regcheck_security; version 0.4.3.14",
-            "body": "",
-            "author": "Lakens",
-            "date": "2026-11-08",
-            "url": "https://github.com/scienceverse/metacheck/commit/95a90197030d9085e48f7db844736bb82c4762e9",
-            "type": "chore",
-            "branch": "checklist_to_check"
-          },
-          {
-            "sha": "99158f8",
-            "message": "Merge pull request #610 from scienceverse/repro_escape_597",
-            "body": "reproducibility_check: file names are escaped before use in a search pattern (#597)",
-            "author": "Daniel Lakens",
-            "date": "2026-11-08",
-            "url": "https://github.com/scienceverse/metacheck/commit/99158f88b1a5eb331252b9c2fae48d830bcfe66a",
-            "type": "chore",
-            "branch": "checklist_to_check"
-          },
-          {
-            "sha": "11dc09c",
-            "message": "reproducibility_check: file names are escaped before use in a search pattern (#597)",
-            "body": "The escape in repro_rewrite_paths() (twice), .repro_upgrade_stan_files() and\n.repro_install_error_lines() used a bracket expression that works only with\nperl = TRUE, which these gsub() calls left out, so it escaped nothing. A name\nwith \"\\P\" (a Windows path, 10.1111/2041-210X.13928) or \"\\6\" (jskhb_v1) made an\ninvalid pattern and stopped the module for the paper; a name with ( [ + or .\nwas matched loosely. All four now use .repro_sw_escape().\n\nNew test with both real cases and names with (1), [1], + and a package name\nwith a \".\"; it fails on the old code with the error from the issue.\nVersion 0.4.3.13.",
-            "author": "Lakens",
-            "date": "2026-11-08",
-            "url": "https://github.com/scienceverse/metacheck/commit/11dc09cf4cf646d5e304a73a0d8ff493f9477974",
-            "type": "chore",
-            "branch": "checklist_to_check"
-          }
-        ]
-      },
-      {
-        "owner": "MicheleNuijten",
-        "repo": "statcheck",
-        "url": "https://github.com/MicheleNuijten/statcheck",
-        "summary": "Summary unavailable.",
-        "commits_since_last": 6,
-        "pushed_at": "2026-10-29T13:57:18Z",
-        "recent_commits": [
-          {
-            "sha": "1088bb1",
-            "message": "Merge pull request #121 from MicheleNuijten/update-manual",
-            "body": "Add the statcheck manual source (updated for 1.6.1)",
-            "author": "Mich\u00e8le Nuijten",
-            "date": "2026-10-29",
-            "url": "https://github.com/MicheleNuijten/statcheck/commit/1088bb199331145c4eaa4cbdb14e79ba02bafa92",
-            "type": "other",
-            "branch": "master"
-          },
-          {
-            "sha": "0251fa8",
-            "message": "don't sync rsconnect files (to publish manual)",
-            "body": "",
-            "author": "MicheleNuijten",
-            "date": "2026-10-29",
-            "url": "https://github.com/MicheleNuijten/statcheck/commit/0251fa8bf03f598fa5a89958eb050d7e573d0706",
-            "type": "other",
-            "branch": "master"
-          },
-          {
-            "sha": "b67f521",
-            "message": "small fixes",
-            "body": "",
-            "author": "MicheleNuijten",
-            "date": "2026-10-29",
-            "url": "https://github.com/MicheleNuijten/statcheck/commit/b67f5214b899f6a4c2d21dd06b38ebd2bd04f786",
-            "type": "other",
-            "branch": "master"
-          },
-          {
-            "sha": "7d4b667",
-            "message": "type setting",
-            "body": "",
-            "author": "MicheleNuijten",
-            "date": "2026-10-29",
-            "url": "https://github.com/MicheleNuijten/statcheck/commit/7d4b66754126292d77dc1fc1becdb3aef38cc7c5",
-            "type": "other",
-            "branch": "master"
-          },
-          {
-            "sha": "7403951",
-            "message": "restructure some text",
-            "body": "",
-            "author": "MicheleNuijten",
-            "date": "2026-10-29",
-            "url": "https://github.com/MicheleNuijten/statcheck/commit/7403951adc699710248d80b48f3aa6fedf342b99",
-            "type": "refactor",
-            "branch": "master"
-          },
-          {
-            "sha": "03f602d",
-            "message": "update text and add additional screenshots and figs",
-            "body": "",
-            "author": "MicheleNuijten",
-            "date": "2026-10-29",
-            "url": "https://github.com/MicheleNuijten/statcheck/commit/03f602d1e61e76efb44e82e82a45fe4a13af2107",
-            "type": "feat",
-            "branch": "master"
-          }
-        ]
-      },
-      {
-        "owner": "brandmaier",
-        "repo": "reproducibleRchunks",
-        "url": "https://github.com/brandmaier/reproducibleRchunks",
-        "summary": "Summary unavailable.",
-        "commits_since_last": 3,
-        "pushed_at": "2026-10-22T11:46:24Z",
-        "recent_commits": [
-          {
-            "sha": "eabbdb8",
-            "message": "updated JSON files for vignettes",
-            "body": "",
-            "author": "brandmaier",
-            "date": "2026-10-22",
-            "url": "https://github.com/brandmaier/reproducibleRchunks/commit/eabbdb8b4a66c3b2386c824fe49b5c37b1b5f064",
-            "type": "docs",
-            "branch": "main"
-          },
-          {
-            "sha": "376f7e2",
-            "message": "updated docs/vignettes",
-            "body": "",
-            "author": "brandmaier",
-            "date": "2026-10-22",
-            "url": "https://github.com/brandmaier/reproducibleRchunks/commit/376f7e25612ec8b26a9b5c790cd0beaf4eede676",
-            "type": "docs",
-            "branch": "main"
-          },
-          {
-            "sha": "f494d4c",
-            "message": "vignettes",
-            "body": "",
-            "author": "brandmaier",
-            "date": "2026-10-22",
-            "url": "https://github.com/brandmaier/reproducibleRchunks/commit/f494d4cf88aea95c861814c6d795a452215d59e1",
-            "type": "docs",
-            "branch": "main"
-          }
-        ]
-      },
-      {
-        "owner": "quest-bih",
-        "repo": "oddpub",
-        "url": "https://github.com/quest-bih/oddpub",
-        "summary": "Summary unavailable.",
-        "commits_since_last": 2,
-        "pushed_at": "2026-10-23T12:35:51Z",
-        "recent_commits": [
-          {
-            "sha": "16a3cea",
-            "message": "version bump",
-            "body": "",
-            "author": "ontogenerator",
-            "date": "2026-10-23",
-            "url": "https://github.com/quest-bih/oddpub/commit/16a3cea30aa4742fc6a6fb5321f58864ffb9dbae",
-            "type": "chore",
-            "branch": "main"
-          },
-          {
-            "sha": "eb4f800",
-            "message": "patch nature portfolio removal",
-            "body": "",
-            "author": "ontogenerator",
-            "date": "2026-10-23",
-            "url": "https://github.com/quest-bih/oddpub/commit/eb4f8006c823ae6bd3a17e26ef90b68a2a320a95",
-            "type": "other",
-            "branch": "main"
-          }
-        ]
-      },
-      {
-        "owner": "JamieCummins",
-        "repo": "regcheck",
-        "url": "https://github.com/JamieCummins/regcheck",
-        "summary": "Summary unavailable.",
-        "commits_since_last": 2,
-        "pushed_at": "2026-11-09T10:56:19Z",
-        "recent_commits": [
-          {
-            "sha": "67798cc",
-            "message": "update model default",
-            "body": "",
-            "author": "Jamie Cummins",
-            "date": "2026-11-09",
-            "url": "https://github.com/JamieCummins/regcheck/commit/67798ccc293dae048a9ebc3771a0a49fbe76e46e",
-            "type": "other",
-            "branch": "main"
-          },
-          {
-            "sha": "69a3563",
-            "message": "add citation info",
-            "body": "",
-            "author": "Jamie Cummins",
-            "date": "2026-11-05",
-            "url": "https://github.com/JamieCummins/regcheck/commit/69a356365423a439dbf627809c9679a5aeed965a",
-            "type": "feat",
-            "branch": "main"
-          }
-        ]
-      },
-      {
-        "owner": "shaheedazaad",
-        "repo": "auto-zcurve",
-        "url": "https://github.com/shaheedazaad/auto-zcurve",
-        "summary": "Summary unavailable.",
-        "commits_since_last": 1,
-        "pushed_at": "2026-11-03T04:28:53Z",
-        "recent_commits": [
-          {
-            "sha": "abd17f9",
-            "message": "Migrate JavaScript test dependencies to pnpm",
-            "body": "",
-            "author": "Shaheed Azaad",
-            "date": "2026-11-03",
-            "url": "https://github.com/shaheedazaad/auto-zcurve/commit/abd17f9829353b127fea0a8b3ad6797b881cf9f5",
-            "type": "test",
-            "branch": "main"
           }
         ]
       }
